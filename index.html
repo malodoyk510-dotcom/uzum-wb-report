@@ -3,15 +3,19 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>WB → Uzum Market: Разбор рынка и пул товаров-хитов (16.12.2026)</title>
+<title>Аналитика Uzum Market и перенос хитов WB → Uzum (16.12.2026)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg: #F6F8FB;
+    --bg: #F5F7FB;
     --surface: #FFFFFF;
     --ink: #0F172A;
     --muted: #475569;
     --border: #E2E8F0;
     --primary: #5B21B6;
+    --primary-dark: #2E1065;
     --primary-soft: #EDE9FE;
     --emerald: #047857;
     --emerald-soft: #D1FAE5;
@@ -19,113 +23,177 @@
     --amber-soft: #FEF3C7;
     --rose: #BE123C;
     --rose-soft: #FFE4E6;
+    --blue: #1D4ED8;
+    --blue-soft: #DBEAFE;
   }
   * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
   body {
     margin: 0;
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     background: var(--bg);
     color: var(--ink);
     line-height: 1.55;
     font-variant-numeric: tabular-nums;
   }
+  h1, h2, h3, h4 { font-family: "Manrope", "Inter", sans-serif; }
   a { color: var(--primary); text-decoration: none; }
   a:hover { text-decoration: underline; }
 
-  /* Sticky nav */
+  /* Topbar */
   .topbar {
-    position: sticky; top: 0; z-index: 50;
+    position: sticky; top: 0; z-index: 60;
     background: rgba(255,255,255,0.94);
-    backdrop-filter: blur(10px);
+    backdrop-filter: blur(12px);
     border-bottom: 1px solid var(--border);
   }
   .topbar-inner {
-    max-width: 1320px; margin: 0 auto; padding: 12px 20px;
-    display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    max-width: 1340px; margin: 0 auto; padding: 11px 22px;
+    display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
   }
-  .brand { font-weight: 700; font-size: 16px; color: var(--ink); display: flex; align-items: center; gap: 10px; }
-  .brand-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--primary); display: inline-block; }
-  .nav-links { display: flex; gap: 8px; flex-wrap: wrap; }
+  .brand {
+    font-family: "Manrope", sans-serif; font-weight: 800; font-size: 15.5px; color: var(--ink);
+    display: flex; align-items: center; gap: 10px;
+  }
+  .brand-mark {
+    width: 26px; height: 26px; border-radius: 8px;
+    background: linear-gradient(135deg, #6D28D9, #4C1D95);
+    color: #fff; font-size: 13px; display: inline-flex; align-items: center; justify-content: center;
+  }
+  .nav-links { display: flex; gap: 4px; flex-wrap: wrap; }
   .nav-links a {
-    padding: 6px 12px; border-radius: 8px; font-size: 13.5px; font-weight: 500; color: var(--muted);
+    padding: 6px 11px; border-radius: 8px; font-size: 13px; font-weight: 600; color: var(--muted);
+    transition: background .15s, color .15s;
   }
   .nav-links a:hover { background: var(--primary-soft); color: var(--primary); text-decoration: none; }
 
-  .wrap { max-width: 1320px; margin: 0 auto; padding: 28px 20px 100px; }
+  .wrap { max-width: 1340px; margin: 0 auto; padding: 26px 22px 110px; }
 
   /* Hero */
   .hero {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 16px;
-    padding: 32px;
-    margin-bottom: 28px;
+    background: radial-gradient(circle at 88% 18%, #4C1D95 0%, #1E1038 58%, #130A26 100%);
+    color: #FFFFFF;
+    border-radius: 20px;
+    padding: 36px 36px 32px;
+    margin-bottom: 30px;
+    box-shadow: 0 18px 40px rgba(30, 16, 56, 0.16);
   }
-  .hero-meta { font-size: 13px; color: var(--muted); margin-bottom: 8px; }
-  .hero h1 { margin: 0 0 12px; font-size: 30px; line-height: 1.2; letter-spacing: -0.02em; }
-  .hero-lead { margin: 0 0 24px; font-size: 16px; color: var(--muted); max-width: 820px; }
-  .kpi-row {
-    display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px;
+  .hero-date {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.16);
+    padding: 5px 12px; border-radius: 999px; font-size: 12.5px; color: #E9D5FF; margin-bottom: 14px;
   }
-  .kpi {
-    background: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px;
+  .hero h1 { margin: 0 0 12px; font-size: 32px; line-height: 1.18; letter-spacing: -0.02em; font-weight: 800; }
+  .hero-lead { margin: 0 0 26px; font-size: 15.5px; color: #CBD5E1; max-width: 840px; }
+  .hero-kpis {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px;
   }
-  .kpi-num { font-size: 24px; font-weight: 700; color: var(--ink); }
-  .kpi-num.accent { color: var(--primary); }
-  .kpi-num.green { color: var(--emerald); }
-  .kpi-lbl { font-size: 13px; color: var(--muted); margin-top: 2px; }
+  .hkpi {
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 14px; padding: 16px 18px;
+  }
+  .hkpi-val { font-family: "Manrope", sans-serif; font-size: 25px; font-weight: 800; color: #FFFFFF; }
+  .hkpi-delta {
+    display: inline-block; margin-top: 4px; font-size: 12px; font-weight: 600;
+    padding: 2px 8px; border-radius: 6px; background: rgba(16,185,129,0.2); color: #6EE7B7;
+  }
+  .hkpi-delta.purple { background: rgba(167,139,250,0.22); color: #DDD6FE; }
+  .hkpi-lbl { font-size: 12.5px; color: #CBD5E1; margin-top: 6px; }
 
-  /* Section */
-  section { margin-bottom: 40px; scroll-margin-top: 72px; }
+  /* Section header */
+  section { margin-bottom: 42px; scroll-margin-top: 74px; }
   .sec-head { margin-bottom: 18px; }
-  .sec-head h2 { margin: 0 0 6px; font-size: 23px; letter-spacing: -0.01em; }
-  .sec-head p { margin: 0; color: var(--muted); font-size: 15px; max-width: 820px; }
+  .sec-head h2 { margin: 0 0 6px; font-size: 24px; font-weight: 800; letter-spacing: -0.015em; }
+  .sec-head p { margin: 0; color: var(--muted); font-size: 15px; max-width: 840px; }
 
-  /* Uzum insights grid */
-  .insights-grid {
+  /* Uzum macro cards */
+  .macro-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-bottom: 20px;
+  }
+  .mcard {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 20px;
+  }
+  .mcard-lbl { font-size: 13px; color: var(--muted); font-weight: 500; }
+  .mcard-big { font-family: "Manrope", sans-serif; font-size: 28px; font-weight: 800; color: var(--ink); margin: 4px 0; }
+  .mcard-sub { font-size: 13px; color: var(--muted); }
+  .mcard-sub strong { color: var(--ink); }
+  .pill-pos { color: var(--emerald); font-weight: 700; }
+  .pill-neg { color: var(--rose); font-weight: 700; }
+
+  /* Signals stacked bar */
+  .signals-box {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 22px; margin-bottom: 20px;
+  }
+  .signals-box h3 { margin: 0 0 6px; font-size: 17px; }
+  .signals-box p { margin: 0 0 14px; font-size: 13.5px; color: var(--muted); }
+  .stack-bar {
+    height: 18px; border-radius: 10px; overflow: hidden; display: flex; background: #E2E8F0; margin-bottom: 14px;
+  }
+  .sb-seg { height: 100%; }
+  .sig-legend { display: flex; flex-wrap: wrap; gap: 14px 22px; font-size: 13px; }
+  .sig-item { display: flex; align-items: center; gap: 7px; }
+  .sig-dot { width: 10px; height: 10px; border-radius: 3px; flex-shrink: 0; }
+
+  /* Executive conclusions */
+  .conclusions-grid {
     display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px;
   }
-  .insight-card {
-    background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 20px;
+  .conc-card {
+    background: var(--surface); border: 1px solid var(--border); border-left: 4px solid var(--primary);
+    border-radius: 14px; padding: 20px;
   }
-  .insight-card h3 { margin: 0 0 10px; font-size: 16.5px; }
+  .conc-card.green { border-left-color: var(--emerald); }
+  .conc-card.amber { border-left-color: #D97706; }
+  .conc-num { font-size: 12px; font-weight: 700; color: var(--primary); margin-bottom: 6px; }
+  .conc-card.green .conc-num { color: var(--emerald); }
+  .conc-card.amber .conc-num { color: var(--amber); }
+  .conc-card h3 { margin: 0 0 8px; font-size: 16.5px; }
+  .conc-card p { margin: 0; font-size: 14px; color: var(--muted); }
+  .conc-card strong { color: var(--ink); }
+
+  /* Insights 3-col */
+  .insights-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 16px;
+  }
+  .insight-card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 22px;
+  }
+  .insight-card h3 { margin: 0 0 10px; font-size: 17px; }
   .insight-card p { margin: 0 0 10px; font-size: 14px; color: var(--muted); }
   .insight-card ul { margin: 0; padding-left: 18px; font-size: 14px; color: var(--ink); }
   .insight-card li { margin-bottom: 6px; }
 
-  /* Price bars */
-  .price-bars { margin-top: 10px; }
-  .pbar-row { display: flex; align-items: center; gap: 10px; margin-bottom: 7px; font-size: 13px; }
-  .pbar-lbl { width: 118px; flex-shrink: 0; color: var(--ink); font-weight: 500; }
-  .pbar-track { flex: 1; height: 10px; background: #EEF2F7; border-radius: 6px; overflow: hidden; }
-  .pbar-fill { height: 100%; background: var(--primary); border-radius: 6px; }
-  .pbar-fill.sweet { background: var(--emerald); }
-  .pbar-pct { width: 46px; text-align: right; color: var(--muted); font-weight: 600; }
+  .price-bars { margin-top: 12px; }
+  .pbar-row { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; font-size: 13px; }
+  .pbar-lbl { width: 120px; flex-shrink: 0; font-weight: 600; }
+  .pbar-track { flex: 1; height: 11px; background: #EEF2F7; border-radius: 6px; overflow: hidden; }
+  .pbar-fill { height: 100%; background: #94A3B8; border-radius: 6px; }
+  .pbar-fill.sweet { background: linear-gradient(90deg, #059669, #10B981); }
+  .pbar-pct { width: 48px; text-align: right; color: var(--muted); font-weight: 700; }
 
-  /* TOP-15 spotlight cards */
+  /* TOP-15 cards */
   .top-grid {
-    display: grid; grid-template-columns: repeat(auto-fill, minmax(370px, 1fr)); gap: 16px;
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(380px, 1fr)); gap: 16px;
   }
   .top-card {
-    background: var(--surface);
-    border: 1.5px solid #DDD6FE;
-    border-radius: 14px;
-    padding: 18px;
+    background: var(--surface); border: 1.5px solid #DDD6FE; border-radius: 16px; padding: 20px;
     display: flex; flex-direction: column; gap: 10px;
+    box-shadow: 0 2px 10px rgba(91,33,182,0.04);
   }
-  .top-card.picked { border-color: var(--emerald); box-shadow: 0 0 0 2px var(--emerald-soft); }
+  .top-card.picked { border-color: var(--emerald); box-shadow: 0 0 0 3px var(--emerald-soft); }
   .top-card-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
   .rank-pill {
-    background: var(--primary); color: #fff; font-weight: 700; font-size: 12.5px;
-    padding: 4px 10px; border-radius: 999px;
+    background: linear-gradient(135deg, #6D28D9, #4C1D95); color: #fff; font-weight: 700; font-size: 12.5px;
+    padding: 4px 11px; border-radius: 999px;
   }
   .pick-chk {
-    display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 500;
+    display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600;
     color: var(--ink); cursor: pointer; user-select: none;
   }
   .pick-chk input { width: 16px; height: 16px; accent-color: var(--emerald); cursor: pointer; }
   .top-card-dir { font-size: 12.5px; color: var(--muted); }
-  .top-card-title { margin: 0; font-size: 16px; line-height: 1.35; color: var(--ink); }
+  .top-card-title { margin: 0; font-size: 16px; line-height: 1.35; }
   .badge-row { display: flex; flex-wrap: wrap; gap: 6px; }
   .badge {
     display: inline-block; padding: 3px 9px; border-radius: 6px; font-size: 12px; font-weight: 600;
@@ -137,28 +205,29 @@
   .badge-top { background: #047857; color: #fff; }
   .metrics-grid {
     display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px;
-    background: var(--bg); border-radius: 10px; padding: 10px;
+    background: var(--bg); border-radius: 10px; padding: 10px 12px;
   }
   .m-lbl { display: block; font-size: 11px; color: var(--muted); }
   .m-val { font-size: 13.5px; color: var(--ink); }
   .why-text { margin: 0; font-size: 13.5px; color: var(--ink); }
   .top-card-foot {
-    margin-top: auto; padding-top: 8px; border-top: 1px solid var(--border);
+    margin-top: auto; padding-top: 10px; border-top: 1px solid var(--border);
     display: flex; justify-content: space-between; align-items: center; gap: 10px;
   }
   .uz-analog-hint { font-size: 12px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .wb-btn {
-    flex-shrink: 0; padding: 6px 12px; border-radius: 8px; font-size: 12.5px; font-weight: 600;
+    flex-shrink: 0; padding: 6px 13px; border-radius: 8px; font-size: 12.5px; font-weight: 600;
     background: var(--primary-soft); color: var(--primary);
   }
   .wb-btn:hover { background: var(--primary); color: #fff; text-decoration: none; }
 
-  /* Filter toolbar & full tables */
+  /* Panels & tables */
   .panel {
-    background: var(--surface); border: 1px solid var(--border); border-radius: 14px; overflow: hidden;
+    background: var(--surface); border: 1px solid var(--border); border-radius: 16px; overflow: hidden;
+    box-shadow: 0 2px 10px rgba(15,23,42,0.03);
   }
   .toolbar {
-    padding: 16px; border-bottom: 1px solid var(--border);
+    padding: 16px 18px; border-bottom: 1px solid var(--border);
     display: flex; flex-wrap: wrap; gap: 10px; align-items: center;
   }
   .tab-group { display: flex; gap: 6px; flex-wrap: wrap; }
@@ -173,14 +242,14 @@
   }
   .ctrl-search { min-width: 220px; flex: 1; max-width: 320px; }
   .chk-inline { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--ink); cursor: pointer; }
-  .count-note { font-size: 13px; color: var(--muted); margin-left: auto; font-weight: 500; }
+  .count-note { font-size: 13px; color: var(--muted); margin-left: auto; font-weight: 600; }
 
   .table-wrap { overflow-x: auto; max-height: 760px; overflow-y: auto; }
   table { width: 100%; border-collapse: collapse; font-size: 13px; }
   thead th {
     position: sticky; top: 0; z-index: 5;
     background: #F8FAFC; color: var(--muted); font-weight: 600; text-align: left;
-    padding: 10px 12px; border-bottom: 1px solid var(--border); white-space: nowrap;
+    padding: 11px 12px; border-bottom: 1px solid var(--border); white-space: nowrap;
   }
   tbody td { padding: 10px 12px; border-bottom: 1px solid #F1F5F9; vertical-align: top; }
   tbody tr:hover { background: #F8FAFC; }
@@ -190,36 +259,44 @@
   .num { text-align: right; white-space: nowrap; }
   .prod-name { font-weight: 600; color: var(--ink); margin-bottom: 3px; }
   .prod-sub { font-size: 12px; color: var(--muted); }
+  .mini-bar-wrap { height: 5px; background: #E2E8F0; border-radius: 4px; width: 140px; margin-top: 5px; overflow: hidden; }
+  .mini-bar { height: 100%; background: var(--primary); border-radius: 4px; }
 
-  /* Next step box */
+  /* Sub-tabs for Uzum Autumn Proof */
+  .proof-pane { display: none; }
+  .proof-pane.active { display: block; }
+
+  /* Next step */
   .plan-box {
-    background: var(--surface); border: 1.5px solid #C4B5FD; border-radius: 14px; padding: 24px;
+    background: linear-gradient(135deg, #FFFFFF 0%, #F5F3FF 100%);
+    border: 1.5px solid #C4B5FD; border-radius: 18px; padding: 26px;
   }
-  .plan-steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin-top: 14px; }
-  .pstep { background: var(--bg); border-radius: 10px; padding: 14px; }
-  .pstep-num { font-weight: 700; color: var(--primary); font-size: 13px; margin-bottom: 4px; }
-  .pstep h4 { margin: 0 0 6px; font-size: 15px; }
+  .plan-steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin-top: 16px; }
+  .pstep { background: #FFFFFF; border: 1px solid var(--border); border-radius: 12px; padding: 16px; }
+  .pstep-num { font-weight: 800; color: var(--primary); font-size: 13px; margin-bottom: 4px; }
+  .pstep h4 { margin: 0 0 6px; font-size: 15.5px; }
   .pstep p { margin: 0; font-size: 13.5px; color: var(--muted); }
 
   /* Floating shortlist bar */
   .shortlist-bar {
     position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%);
-    background: var(--ink); color: #fff; padding: 12px 20px; border-radius: 12px;
-    box-shadow: 0 12px 30px rgba(15,23,42,0.28);
+    background: var(--ink); color: #fff; padding: 12px 20px; border-radius: 14px;
+    box-shadow: 0 14px 36px rgba(15,23,42,0.32);
     display: none; align-items: center; gap: 16px; z-index: 100; max-width: 92vw;
   }
   .shortlist-bar.show { display: flex; }
   .sl-btn {
-    background: #10B981; color: #fff; border: none; padding: 8px 14px; border-radius: 8px;
-    font-weight: 600; font-size: 13px; cursor: pointer;
+    background: #10B981; color: #fff; border: none; padding: 9px 15px; border-radius: 9px;
+    font-weight: 700; font-size: 13px; cursor: pointer;
   }
   .sl-btn-sec {
-    background: transparent; color: #CBD5E1; border: 1px solid #475569; padding: 7px 12px;
-    border-radius: 8px; font-size: 13px; cursor: pointer;
+    background: transparent; color: #CBD5E1; border: 1px solid #475569; padding: 8px 12px;
+    border-radius: 9px; font-size: 13px; cursor: pointer;
   }
-  @media (max-width: 680px) {
-    .hero { padding: 20px; }
-    .hero h1 { font-size: 22px; }
+
+  @media (max-width: 720px) {
+    .hero { padding: 24px 20px; }
+    .hero h1 { font-size: 24px; }
     .top-grid { grid-template-columns: 1fr; }
     .metrics-grid { grid-template-columns: repeat(2, 1fr); }
   }
@@ -229,13 +306,15 @@
 
 <header class="topbar">
   <div class="topbar-inner">
-    <div class="brand"><span class="brand-dot"></span>WB → Uzum Market · Отбор товаров (Этап 1)</div>
+    <div class="brand"><span class="brand-mark">U</span>Аналитика Uzum Market + перенос хитов WB</div>
     <nav class="nav-links">
-      <a href="#uzum">Выводы по Uzum</a>
-      <a href="#tops">ТОП-15 на завоз</a>
+      <a href="#uzum-macro">Площадка Uzum</a>
+      <a href="#sections">22 раздела</a>
+      <a href="#autumn-proof">Хиты и новички</a>
+      <a href="#conclusions">Выводы</a>
+      <a href="#tops">ТОП-15 WB→Uzum</a>
       <a href="#all-products">Все 155 товаров</a>
-      <a href="#niches">Матрица 350 ниш</a>
-      <a href="#next-step">План на 1688</a>
+      <a href="#niches">350 ниш</a>
     </nav>
   </div>
 </header>
@@ -243,69 +322,1108 @@
 <main class="wrap">
 
   <section class="hero">
-    <div class="hero-meta">Срез каталога Uzum: 11.09 → 16.12.2026 (96 дней) · Срезы WB (MPSTATS): декабрь 2026 и июнь 2026</div>
-    <h1>Какие хиты Wildberries везти на Uzum Market</h1>
+    <div class="hero-date">Полный парсинг Uzum: 11.09.2026 → 16.12.2026 (96 дней) · Срезы WB (MPSTATS): декабрь 2026 и июнь 2026</div>
+    <h1>Разбор всей площадки Uzum Market и пул хитов WB на завоз</h1>
     <p class="hero-lead">
-      Стратегия «машины времени»: сначала разобрали реального покупателя и цены Uzum по всем 597 867 карточкам,
-      затем нашли громкие небрендовые хиты WB (которые гремят сейчас или гремели 6 месяцев назад) и проверили каждый товар по базе Uzum.
-      Ниже — сначала главные выводы и выделенные ТОПы, затем весь полный отчёт со всеми 155 товарами и 350 нишами.
+      Сначала — полная картина самого Uzum за осень (как растёт площадка, сколько прибавилось продавцов и карточек,
+      кто реально зарабатывает и какие разделы открыты для входа). Затем — главные стратегические выводы,
+      выделенный ТОП-15 твёрдых товаров с WB и весь полный каталог из 155 кандидатов и 350 ниш.
     </p>
-    <div class="kpi-row">
-      <div class="kpi"><div class="kpi-num">24,45 млн</div><div class="kpi-lbl">Прирост заказов Uzum за 3 мес. (треть истории!)</div></div>
-      <div class="kpi"><div class="kpi-num accent">15 ТОП</div><div class="kpi-lbl">Главных твёрдых OEM-товаров на 1688 в первую очередь</div></div>
-      <div class="kpi"><div class="kpi-num green">102</div><div class="kpi-lbl">Хитов WB, которых нет или &lt;10 аналогов на Uzum</div></div>
-      <div class="kpi"><div class="kpi-num">53</div><div class="kpi-lbl">Хитов WB в растущие / недонасыщенные ниши Uzum</div></div>
-      <div class="kpi"><div class="kpi-num">78</div><div class="kpi-lbl">Товаров с волной 6 мес. назад (машина времени)</div></div>
+    <div class="hero-kpis">
+      <div class="hkpi">
+        <div class="hkpi-val">+24 452 288</div>
+        <span class="hkpi-delta">+47% к сентябрю</span>
+        <div class="hkpi-lbl">Новых заказов за 3 месяца (всего 75 919 465)</div>
+      </div>
+      <div class="hkpi">
+        <div class="hkpi-val">2,323.7 млрд</div>
+        <span class="hkpi-delta">~$181.5 млн за 3 мес.</span>
+        <div class="hkpi-lbl">Очищенная выручка площадки за осень (без заглушек)</div>
+      </div>
+      <div class="hkpi">
+        <div class="hkpi-val">35 447</div>
+        <span class="hkpi-delta">+2 768 нетто (+8.5%)</span>
+        <div class="hkpi-lbl">Продавцов на Uzum (пришло +8 854, ушло 6 086)</div>
+      </div>
+      <div class="hkpi">
+        <div class="hkpi-val">597 867</div>
+        <span class="hkpi-delta">+128 567 новинок с продажами</span>
+        <div class="hkpi-lbl">Товаров в каталоге (прирост +34 437 SKU)</div>
+      </div>
+      <div class="hkpi">
+        <div class="hkpi-val">15 ТОП / 155</div>
+        <span class="hkpi-delta purple">102 нет на Uzum · 53 в рост</span>
+        <div class="hkpi-lbl">Отобрано конкретных товаров-хитов WB для переноса</div>
+      </div>
     </div>
   </section>
 
-  <section id="uzum">
+  <!-- 1. UZUM MACRO -->
+  <section id="uzum-macro">
     <div class="sec-head">
-      <h2>1. Портрет покупателя Uzum: куда и в каких ценах копать</h2>
-      <p>Почему мы не переносим топ WB вслепую, а бьём точно в живые деньги и слабые места Uzum.</p>
+      <h2>1. Что происходит со всей площадкой Uzum (сентябрь → декабрь 2026)</h2>
+      <p>Реальные цифры по двум полным срезам каталога за 96 дней — без догадок, с очисткой карточек-заглушек.</p>
     </div>
+
+    <div class="macro-grid">
+      <div class="mcard">
+        <div class="mcard-lbl">Продавцы на площадке (всего)</div>
+        <div class="mcard-big">32 679 → 35 447</div>
+        <div class="mcard-sub">
+          Чистый прирост: <span class="pill-pos">+2 768 (+8.5%)</span><br>
+          Зашли осенью: <strong>+8 854</strong> · Ушли: <span class="pill-neg">−6 086</span>
+        </div>
+      </div>
+      <div class="mcard">
+        <div class="mcard-lbl">Активные продавцы (с заказами)</div>
+        <div class="mcard-big">29 686 → 32 048</div>
+        <div class="mcard-sub">
+          Чистый прирост: <span class="pill-pos">+2 362</span><br>
+          Новых продающих магазинов за осень: <strong>+7 771</strong>
+        </div>
+      </div>
+      <div class="mcard">
+        <div class="mcard-lbl">Товары и новые карточки с продажами</div>
+        <div class="mcard-big">563 430 → 597 867</div>
+        <div class="mcard-sub">
+          С заказами: <strong>405 179</strong> (<span class="pill-pos">+29 846</span>)<br>
+          Новых карточек, взявших заказы осенью: <strong>128 567</strong>
+        </div>
+      </div>
+      <div class="mcard">
+        <div class="mcard-lbl">Ценовое давление на площадке</div>
+        <div class="mcard-big">-2.2% медиана</div>
+        <div class="mcard-sub">
+          Цены упали (&gt;5%): <span class="pill-neg">43.2% ниш</span><br>
+          Цены выросли (&gt;5%): <span class="pill-pos">25.9% ниш</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="signals-box">
+      <h3>Здоровье всех 4 400 ниш Uzum по рыночным сигналам</h3>
+      <p>Как распределились 4 400 листовых категорий Uzum по итогам осенней динамики (154 ниши в статусе «Лучший вход» и 69 «Кандидатов по индексу недонасыщенности»).</p>
+      <div class="stack-bar">
+        <div class="sb-seg" style="width:3.6%;background:#059669" title="Лучший вход"></div>
+        <div class="sb-seg" style="width:34.9%;background:#6D28D9" title="Живой спрос"></div>
+        <div class="sb-seg" style="width:0.9%;background:#0284C7" title="Новая категория"></div>
+        <div class="sb-seg" style="width:5.5%;background:#D97706" title="Растёт, но заливают селлеры"></div>
+        <div class="sb-seg" style="width:4.7%;background:#E11D48" title="Перегрев и демпинг"></div>
+        <div class="sb-seg" style="width:50.3%;background:#CBD5E1" title="Слабая динамика"></div>
+      </div>
+      <div class="sig-legend">
+        <div class="sig-item"><span class="sig-dot" style="background:#059669"></span><strong>Лучший вход (спрос &gt; конкуренции):</strong> 154</div>
+        <div class="sig-item"><span class="sig-dot" style="background:#6D28D9"></span><strong>Живой спрос:</strong> 1 486</div>
+        <div class="sig-item"><span class="sig-dot" style="background:#0284C7"></span><strong>Новые категории:</strong> 39</div>
+        <div class="sig-item"><span class="sig-dot" style="background:#D97706"></span><strong>Растёт, но заливают селлеры:</strong> 234</div>
+        <div class="sig-item"><span class="sig-dot" style="background:#E11D48"></span><strong>Перегрев и демпинг:</strong> 201</div>
+        <div class="sig-item"><span class="sig-dot" style="background:#CBD5E1"></span><strong>Слабая динамика:</strong> 2 140</div>
+      </div>
+    </div>
+
     <div class="insights-grid">
       <div class="insight-card">
         <h3>Покупательная способность и «золотой чек»</h3>
-        <p>80% всех заказов на Uzum — дешевле 100 000 сум (~770 ₽). При этом логистика FBO (~5 500 сум) съедает маржу в мелочёвке. Самая денежная рабочая зона для нас — 80–330 тыс. сум (600–2 500 ₽ на WB), а для техники/инструмента/авто — до 600 тыс. сум (4 500 ₽).</p>
+        <p>80,3% всех заказов Uzum дешевле 100 000 сум (~770 ₽). Но логистика FBO (~5 500 сум) съедает маржу в мелочёвке. Наша главная рабочая зона — <strong>100–350 тыс. сум</strong> (800–2 700 ₽ на WB), а для техники/авто/инструмента — до 600 тыс. сум (4 500 ₽).</p>
         <div class="price-bars">
           <div class="pbar-row"><span class="pbar-lbl">До 60 тыс. сум</span><div class="pbar-track"><div class="pbar-fill" style="width:66%"></div></div><span class="pbar-pct">66,4%</span></div>
           <div class="pbar-row"><span class="pbar-lbl">60–100 тыс. сум</span><div class="pbar-track"><div class="pbar-fill sweet" style="width:28%"></div></div><span class="pbar-pct">13,9%</span></div>
-          <div class="pbar-row"><span class="pbar-lbl">100–250 тыс. сум</span><div class="pbar-track"><div class="pbar-fill sweet" style="width:29%"></div></div><span class="pbar-pct">14,1%</span></div>
+          <div class="pbar-row"><span class="pbar-lbl">100–250 тыс. сум</span><div class="pbar-track"><div class="pbar-fill sweet" style="width:30%"></div></div><span class="pbar-pct">14,1%</span></div>
           <div class="pbar-row"><span class="pbar-lbl">250–400 тыс. сум</span><div class="pbar-track"><div class="pbar-fill sweet" style="width:12%"></div></div><span class="pbar-pct">3,0%</span></div>
           <div class="pbar-row"><span class="pbar-lbl">Выше 400 тыс.</span><div class="pbar-track"><div class="pbar-fill" style="width:8%"></div></div><span class="pbar-pct">2,6%</span></div>
         </div>
       </div>
 
       <div class="insight-card">
-        <h3>Качество и слабость текущих лидеров</h3>
-        <p>Покупатель Uzum смотрит на звёзды (86% заказов у карточек 4.6+), но в самых жирных нишах электроники, бьюти-техники и уборки вынужден брать слабый товар с рейтингом 4.2–4.5, потому что нормальной альтернативы нет:</p>
+        <h3>Парадокс качества на Uzum</h3>
+        <p>В целом по площадке <strong>86% заказов</strong> уходят карточкам с рейтингом 4.6+. Но в самых денежных нишах электроники, бьюти-приборов и уборки лидеры сидят на рейтинге 4.2–4.5 — покупателю просто не из чего выбрать:</p>
         <ul>
-          <li>Беспроводные наушники: 613 тыс. заказов, рейтинг топа <strong>4.43</strong></li>
+          <li>Беспроводные наушники: +613 тыс. заказов, рейтинг топа <strong>4.43</strong></li>
           <li>Умные часы и видеонаблюдение: рейтинг топа <strong>4.27–4.37</strong></li>
-          <li>Инвентарь для уборки / швабры: 19 тыс. заказов, рейтинг <strong>4.41</strong></li>
-          <li>Аппараты для маникюра, мультистайлеры, обогреватели: <strong>4.49–4.50</strong></li>
+          <li>Инвентарь для уборки и швабры: рейтинг топа <strong>4.41</strong></li>
+          <li>Маникюрные аппараты, мультистайлеры, обогреватели: <strong>4.49–4.50</strong></li>
         </ul>
       </div>
 
       <div class="insight-card">
-        <h3>Окно для новичков и 5 приоритетных веток</h3>
-        <p>Рынок ещё не «зацементирован»: от 30% до 45% всего осеннего прироста в профильных разделах забрали новые карточки (в топ-нишах — до 60–90%). Главные магниты аудитории Uzum:</p>
-        <ul>
-          <li><strong>Бьюти-гаджеты и уход дома</strong> (плойки, маникюр, триммеры, наборы)</li>
-          <li><strong>Доступная электроника и свет</strong> (камеры, RGB-ленты, аудио)</li>
-          <li><strong>Практичный дом и мелкая техника</strong> (вакууматоры, швабры, отпариватели)</li>
-          <li><strong>Инструмент и авто</strong> (мойки, автопылесосы, колонки, клипсы)</li>
-          <li><strong>Спорт и детские хиты</strong> (водные бластеры к лету, игровые наборы)</li>
-        </ul>
+        <h3>Скорость роста: спрос обгоняет продавцов</h3>
+        <p>Главный дисбаланс площадки прямо сейчас: за 3 месяца <strong>объём заказов вырос на +47%</strong>, а чистое число активных продавцов — всего на <strong>+8%</strong> (+2 362 магазина).</p>
+        <p>При этом высокая ротация: за осень пришло 8 854 новых магазинов, но 6 086 старых ушли с витрины. Сильные новички с нормальным товаром и фото забирают <strong>30–45%</strong> всего прироста продаж.</p>
       </div>
     </div>
   </section>
 
+  <!-- 2. ALL 22 UZUM SECTIONS -->
+  <section id="sections">
+    <div class="sec-head">
+      <h2>2. Все 22 раздела Uzum: где деньги, новые продавцы и лучшие входы</h2>
+      <p>Полная разбивка по корневым разделам площадки (прирост за 3 месяца: сентябрь → декабрь 2026). ТОП-разделы под наш профиль подсвечены.</p>
+    </div>
+    <div class="panel">
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Раздел Uzum</th>
+              <th class="num">Ниш</th>
+              <th class="num">Прирост заказов (3м)</th>
+              <th class="num">Рост, %</th>
+              <th class="num">Выручка (3м, чист.)</th>
+              <th class="num">Новых продавцов</th>
+              <th class="num">Новых карточек</th>
+              <th class="num">Медиана цены</th>
+              <th class="num">Рейтинг топ-10</th>
+              <th class="num">Доля новинок</th>
+              <th class="num">Лучший вход</th>
+              <th class="num">Кандидаты</th>
+            </tr>
+          </thead>
+          <tbody>
+            
+        <tr class="row-top">
+          <td>
+            <div class="prod-name"><span class="badge badge-top" style="margin-right:6px">ТОП</span>Красота и уход</div>
+            <div class="mini-bar-wrap"><div class="mini-bar" style="width:100%"></div></div>
+          </td>
+          <td class="num">406</td>
+          <td class="num"><strong>+5 431 308</strong></td>
+          <td class="num">+16%</td>
+          <td class="num"><strong>274.2 млрд</strong></td>
+          <td class="num">+1 234</td>
+          <td class="num">+17 289</td>
+          <td class="num">69 000 сум</td>
+          <td class="num">4.74</td>
+          <td class="num">33%</td>
+          <td class="num"><span class="badge badge-emerald">35</span></td>
+          <td class="num"><span class="badge badge-indigo">8</span></td>
+        </tr>
+        
+        <tr class="row-top">
+          <td>
+            <div class="prod-name"><span class="badge badge-top" style="margin-right:6px">ТОП</span>Электроника</div>
+            <div class="mini-bar-wrap"><div class="mini-bar" style="width:53%"></div></div>
+          </td>
+          <td class="num">306</td>
+          <td class="num"><strong>+2 904 892</strong></td>
+          <td class="num">+59%</td>
+          <td class="num"><strong>417.3 млрд</strong></td>
+          <td class="num">+759</td>
+          <td class="num">+8 407</td>
+          <td class="num">186 380 сум</td>
+          <td class="num">4.65</td>
+          <td class="num">32%</td>
+          <td class="num"><span class="badge badge-emerald">13</span></td>
+          <td class="num"><span class="badge badge-indigo">14</span></td>
+        </tr>
+        
+        <tr class="row-top">
+          <td>
+            <div class="prod-name">Одежда</div>
+            <div class="mini-bar-wrap"><div class="mini-bar" style="width:47%"></div></div>
+          </td>
+          <td class="num">371</td>
+          <td class="num"><strong>+2 557 258</strong></td>
+          <td class="num">+58%</td>
+          <td class="num"><strong>289.1 млрд</strong></td>
+          <td class="num">+2 099</td>
+          <td class="num">+24 429</td>
+          <td class="num">147 950 сум</td>
+          <td class="num">4.78</td>
+          <td class="num">54%</td>
+          <td class="num"><span class="badge badge-emerald">18</span></td>
+          <td class="num"><span class="badge badge-indigo">12</span></td>
+        </tr>
+        
+        <tr class="row-top">
+          <td>
+            <div class="prod-name"><span class="badge badge-top" style="margin-right:6px">ТОП</span>Аксессуары</div>
+            <div class="mini-bar-wrap"><div class="mini-bar" style="width:43%"></div></div>
+          </td>
+          <td class="num">220</td>
+          <td class="num"><strong>+2 314 773</strong></td>
+          <td class="num">+26%</td>
+          <td class="num"><strong>133.4 млрд</strong></td>
+          <td class="num">+1 272</td>
+          <td class="num">+12 093</td>
+          <td class="num">59 995 сум</td>
+          <td class="num">4.77</td>
+          <td class="num">42%</td>
+          <td class="num"><span class="badge badge-emerald">9</span></td>
+          <td class="num"><span class="badge badge-indigo">9</span></td>
+        </tr>
+        
+        <tr class="">
+          <td>
+            <div class="prod-name">Продукты питания</div>
+            <div class="mini-bar-wrap"><div class="mini-bar" style="width:36%"></div></div>
+          </td>
+          <td class="num">137</td>
+          <td class="num"><strong>+1 959 356</strong></td>
+          <td class="num">+11%</td>
+          <td class="num"><strong>83.7 млрд</strong></td>
+          <td class="num">+65</td>
+          <td class="num">+2 437</td>
+          <td class="num">38 440 сум</td>
+          <td class="num">4.89</td>
+          <td class="num">50%</td>
+          <td class="num"><span class="badge badge-emerald">0</span></td>
+          <td class="num"><span class="badge badge-indigo">0</span></td>
+        </tr>
+        
+        <tr class="">
+          <td>
+            <div class="prod-name"><span class="badge badge-top" style="margin-right:6px">ТОП</span>Товары для дома</div>
+            <div class="mini-bar-wrap"><div class="mini-bar" style="width:36%"></div></div>
+          </td>
+          <td class="num">330</td>
+          <td class="num"><strong>+1 949 959</strong></td>
+          <td class="num">+16%</td>
+          <td class="num"><strong>154.0 млрд</strong></td>
+          <td class="num">+1 325</td>
+          <td class="num">+12 785</td>
+          <td class="num">68 655 сум</td>
+          <td class="num">4.80</td>
+          <td class="num">34%</td>
+          <td class="num"><span class="badge badge-emerald">6</span></td>
+          <td class="num"><span class="badge badge-indigo">3</span></td>
+        </tr>
+        
+        <tr class="">
+          <td>
+            <div class="prod-name"><span class="badge badge-top" style="margin-right:6px">ТОП</span>Детские товары</div>
+            <div class="mini-bar-wrap"><div class="mini-bar" style="width:19%"></div></div>
+          </td>
+          <td class="num">142</td>
+          <td class="num"><strong>+1 041 830</strong></td>
+          <td class="num">+9%</td>
+          <td class="num"><strong>107.8 млрд</strong></td>
+          <td class="num">+523</td>
+          <td class="num">+5 439</td>
+          <td class="num">96 495 сум</td>
+          <td class="num">4.80</td>
+          <td class="num">34%</td>
+          <td class="num"><span class="badge badge-emerald">7</span></td>
+          <td class="num"><span class="badge badge-indigo">3</span></td>
+        </tr>
+        
+        <tr class="row-top">
+          <td>
+            <div class="prod-name">Обувь</div>
+            <div class="mini-bar-wrap"><div class="mini-bar" style="width:18%"></div></div>
+          </td>
+          <td class="num">125</td>
+          <td class="num"><strong>+958 568</strong></td>
+          <td class="num">+34%</td>
+          <td class="num"><strong>130.0 млрд</strong></td>
+          <td class="num">+587</td>
+          <td class="num">+6 694</td>
+          <td class="num">159 450 сум</td>
+          <td class="num">4.81</td>
+          <td class="num">66%</td>
+          <td class="num"><span class="badge badge-emerald">9</span></td>
+          <td class="num"><span class="badge badge-indigo">6</span></td>
+        </tr>
+        
+        <tr class="">
+          <td>
+            <div class="prod-name">Бытовая химия</div>
+            <div class="mini-bar-wrap"><div class="mini-bar" style="width:14%"></div></div>
+          </td>
+          <td class="num">39</td>
+          <td class="num"><strong>+775 844</strong></td>
+          <td class="num">+9%</td>
+          <td class="num"><strong>30.5 млрд</strong></td>
+          <td class="num">+214</td>
+          <td class="num">+1 495</td>
+          <td class="num">46 505 сум</td>
+          <td class="num">4.80</td>
+          <td class="num">23%</td>
+          <td class="num"><span class="badge badge-emerald">1</span></td>
+          <td class="num"><span class="badge badge-indigo">0</span></td>
+        </tr>
+        
+        <tr class="">
+          <td>
+            <div class="prod-name">Книги</div>
+            <div class="mini-bar-wrap"><div class="mini-bar" style="width:13%"></div></div>
+          </td>
+          <td class="num">201</td>
+          <td class="num"><strong>+711 933</strong></td>
+          <td class="num">+37%</td>
+          <td class="num"><strong>39.2 млрд</strong></td>
+          <td class="num">+122</td>
+          <td class="num">+11 605</td>
+          <td class="num">60 000 сум</td>
+          <td class="num">4.86</td>
+          <td class="num">51%</td>
+          <td class="num"><span class="badge badge-emerald">4</span></td>
+          <td class="num"><span class="badge badge-indigo">0</span></td>
+        </tr>
+        
+        <tr class="">
+          <td>
+            <div class="prod-name">Здоровье</div>
+            <div class="mini-bar-wrap"><div class="mini-bar" style="width:13%"></div></div>
+          </td>
+          <td class="num">100</td>
+          <td class="num"><strong>+687 531</strong></td>
+          <td class="num">+24%</td>
+          <td class="num"><strong>85.7 млрд</strong></td>
+          <td class="num">+203</td>
+          <td class="num">+2 183</td>
+          <td class="num">145 278 сум</td>
+          <td class="num">4.81</td>
+          <td class="num">31%</td>
+          <td class="num"><span class="badge badge-emerald">8</span></td>
+          <td class="num"><span class="badge badge-indigo">1</span></td>
+        </tr>
+        
+        <tr class="row-top">
+          <td>
+            <div class="prod-name"><span class="badge badge-top" style="margin-right:6px">ТОП</span>Автотовары</div>
+            <div class="mini-bar-wrap"><div class="mini-bar" style="width:10%"></div></div>
+          </td>
+          <td class="num">307</td>
+          <td class="num"><strong>+537 471</strong></td>
+          <td class="num">+13%</td>
+          <td class="num"><strong>84.4 млрд</strong></td>
+          <td class="num">+319</td>
+          <td class="num">+4 121</td>
+          <td class="num">125 000 сум</td>
+          <td class="num">4.74</td>
+          <td class="num">30%</td>
+          <td class="num"><span class="badge badge-emerald">12</span></td>
+          <td class="num"><span class="badge badge-indigo">4</span></td>
+        </tr>
+        
+        <tr class="">
+          <td>
+            <div class="prod-name">Строительство и ремонт</div>
+            <div class="mini-bar-wrap"><div class="mini-bar" style="width:8%"></div></div>
+          </td>
+          <td class="num">625</td>
+          <td class="num"><strong>+460 667</strong></td>
+          <td class="num">+7%</td>
+          <td class="num"><strong>77.7 млрд</strong></td>
+          <td class="num">+304</td>
+          <td class="num">+4 677</td>
+          <td class="num">115 000 сум</td>
+          <td class="num">4.80</td>
+          <td class="num">34%</td>
+          <td class="num"><span class="badge badge-emerald">5</span></td>
+          <td class="num"><span class="badge badge-indigo">0</span></td>
+        </tr>
+        
+        <tr class="">
+          <td>
+            <div class="prod-name">Канцтовары</div>
+            <div class="mini-bar-wrap"><div class="mini-bar" style="width:8%"></div></div>
+          </td>
+          <td class="num">132</td>
+          <td class="num"><strong>+443 348</strong></td>
+          <td class="num">+-0%</td>
+          <td class="num"><strong>15.4 млрд</strong></td>
+          <td class="num">+216</td>
+          <td class="num">+2 449</td>
+          <td class="num">30 575 сум</td>
+          <td class="num">4.86</td>
+          <td class="num">30%</td>
+          <td class="num"><span class="badge badge-emerald">0</span></td>
+          <td class="num"><span class="badge badge-indigo">0</span></td>
+        </tr>
+        
+        <tr class="row-top">
+          <td>
+            <div class="prod-name"><span class="badge badge-top" style="margin-right:6px">ТОП</span>Бытовая техника</div>
+            <div class="mini-bar-wrap"><div class="mini-bar" style="width:8%"></div></div>
+          </td>
+          <td class="num">147</td>
+          <td class="num"><strong>+442 614</strong></td>
+          <td class="num">+10%</td>
+          <td class="num"><strong>178.1 млрд</strong></td>
+          <td class="num">+340</td>
+          <td class="num">+3 453</td>
+          <td class="num">330 000 сум</td>
+          <td class="num">4.71</td>
+          <td class="num">39%</td>
+          <td class="num"><span class="badge badge-emerald">9</span></td>
+          <td class="num"><span class="badge badge-indigo">7</span></td>
+        </tr>
+        
+        <tr class="">
+          <td>
+            <div class="prod-name">Спорт и отдых</div>
+            <div class="mini-bar-wrap"><div class="mini-bar" style="width:7%"></div></div>
+          </td>
+          <td class="num">241</td>
+          <td class="num"><strong>+359 691</strong></td>
+          <td class="num">+35%</td>
+          <td class="num"><strong>60.7 млрд</strong></td>
+          <td class="num">+137</td>
+          <td class="num">+2 136</td>
+          <td class="num">137 495 сум</td>
+          <td class="num">4.76</td>
+          <td class="num">29%</td>
+          <td class="num"><span class="badge badge-emerald">6</span></td>
+          <td class="num"><span class="badge badge-indigo">0</span></td>
+        </tr>
+        
+        <tr class="">
+          <td>
+            <div class="prod-name">Зоотовары</div>
+            <div class="mini-bar-wrap"><div class="mini-bar" style="width:5%"></div></div>
+          </td>
+          <td class="num">89</td>
+          <td class="num"><strong>+286 432</strong></td>
+          <td class="num">+16%</td>
+          <td class="num"><strong>23.9 млрд</strong></td>
+          <td class="num">+49</td>
+          <td class="num">+1 469</td>
+          <td class="num">72 000 сум</td>
+          <td class="num">4.83</td>
+          <td class="num">45%</td>
+          <td class="num"><span class="badge badge-emerald">2</span></td>
+          <td class="num"><span class="badge badge-indigo">0</span></td>
+        </tr>
+        
+        <tr class="">
+          <td>
+            <div class="prod-name">Хобби и творчество</div>
+            <div class="mini-bar-wrap"><div class="mini-bar" style="width:5%"></div></div>
+          </td>
+          <td class="num">139</td>
+          <td class="num"><strong>+276 447</strong></td>
+          <td class="num">+8%</td>
+          <td class="num"><strong>17.3 млрд</strong></td>
+          <td class="num">+180</td>
+          <td class="num">+2 134</td>
+          <td class="num">57 520 сум</td>
+          <td class="num">4.83</td>
+          <td class="num">27%</td>
+          <td class="num"><span class="badge badge-emerald">1</span></td>
+          <td class="num"><span class="badge badge-indigo">0</span></td>
+        </tr>
+        
+        <tr class="">
+          <td>
+            <div class="prod-name">Дача, сад и огород</div>
+            <div class="mini-bar-wrap"><div class="mini-bar" style="width:3%"></div></div>
+          </td>
+          <td class="num">199</td>
+          <td class="num"><strong>+131 295</strong></td>
+          <td class="num">+-2%</td>
+          <td class="num"><strong>28.4 млрд</strong></td>
+          <td class="num">+129</td>
+          <td class="num">+1 471</td>
+          <td class="num">139 000 сум</td>
+          <td class="num">4.81</td>
+          <td class="num">44%</td>
+          <td class="num"><span class="badge badge-emerald">4</span></td>
+          <td class="num"><span class="badge badge-indigo">2</span></td>
+        </tr>
+        
+        <tr class="">
+          <td>
+            <div class="prod-name">Мебель</div>
+            <div class="mini-bar-wrap"><div class="mini-bar" style="width:3%"></div></div>
+          </td>
+          <td class="num">43</td>
+          <td class="num"><strong>+112 400</strong></td>
+          <td class="num">+20%</td>
+          <td class="num"><strong>49.1 млрд</strong></td>
+          <td class="num">+106</td>
+          <td class="num">+1 048</td>
+          <td class="num">774 000 сум</td>
+          <td class="num">4.78</td>
+          <td class="num">33%</td>
+          <td class="num"><span class="badge badge-emerald">4</span></td>
+          <td class="num"><span class="badge badge-indigo">0</span></td>
+        </tr>
+        
+        <tr class="">
+          <td>
+            <div class="prod-name">Туризм, рыбалка и охота</div>
+            <div class="mini-bar-wrap"><div class="mini-bar" style="width:3%"></div></div>
+          </td>
+          <td class="num">92</td>
+          <td class="num"><strong>+81 729</strong></td>
+          <td class="num">+12%</td>
+          <td class="num"><strong>10.6 млрд</strong></td>
+          <td class="num">+58</td>
+          <td class="num">+720</td>
+          <td class="num">157 905 сум</td>
+          <td class="num">4.79</td>
+          <td class="num">31%</td>
+          <td class="num"><span class="badge badge-emerald">1</span></td>
+          <td class="num"><span class="badge badge-indigo">0</span></td>
+        </tr>
+        
+        <tr class="">
+          <td>
+            <div class="prod-name">Субсидируемые товары для реабилитации</div>
+            <div class="mini-bar-wrap"><div class="mini-bar" style="width:3%"></div></div>
+          </td>
+          <td class="num">9</td>
+          <td class="num"><strong>+26 942</strong></td>
+          <td class="num">+15%</td>
+          <td class="num"><strong>33.2 млрд</strong></td>
+          <td class="num">+3</td>
+          <td class="num">+33</td>
+          <td class="num">544 000 сум</td>
+          <td class="num">4.90</td>
+          <td class="num">54%</td>
+          <td class="num"><span class="badge badge-emerald">0</span></td>
+          <td class="num"><span class="badge badge-indigo">0</span></td>
+        </tr>
+        
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. AUTUMN PROOF: NEW HITS & NEW SELLERS -->
+  <section id="autumn-proof">
+    <div class="sec-head">
+      <h2>3. Живые примеры с Uzum: что и кто выстрелил с нуля этой осенью</h2>
+      <p>Переключайте вкладки: конкретные новые карточки-хиты (очищенные от заглушек) и новые магазины, которые зашли только осенью и уже сделали миллиарды сум.</p>
+    </div>
+    <div class="panel">
+      <div class="toolbar">
+        <div class="tab-group" id="proofTabs">
+          <button class="tab-btn active" data-ptab="hits">ТОП-25 новых хитов осени на Uzum</button>
+          <button class="tab-btn" data-ptab="sellers">ТОП-20 новых продавцов осени на Uzum</button>
+        </div>
+      </div>
+      <div class="proof-pane active" id="pane-hits">
+        <div class="table-wrap" style="max-height:540px">
+          <table>
+            <thead>
+              <tr>
+                <th class="num">#</th>
+                <th>Товар-хит осени на Uzum</th>
+                <th class="num">Заказов</th>
+                <th class="num">Цена</th>
+                <th class="num">Выручка (оценка)</th>
+                <th class="num">Рейтинг</th>
+                <th>Продавец</th>
+              </tr>
+            </thead>
+            <tbody>
+        <tr>
+          <td class="num">1</td>
+          <td><div class="prod-name">Радар-детектор Neoline X-COP 7700s Black, версия для Узбекистана</div><div class="prod-sub">Автотовары · Радар-детекторы</div></td>
+          <td class="num"><strong>3 500</strong></td>
+          <td class="num">1 694 000 сум</td>
+          <td class="num"><strong>5 929 млн</strong></td>
+          <td class="num" >4.9</td>
+          <td><div class="prod-sub" style="color:var(--ink)">Neoline Official Store</div><span class="badge badge-emerald">Новый продавец</span></td>
+        </tr>
+        
+        <tr>
+          <td class="num">2</td>
+          <td><div class="prod-name">Силиконовые носки для педикюра увлажняющиедля пяток заживления трещин</div><div class="prod-sub">Красота и уход · Налокотники, перчатки, носочки</div></td>
+          <td class="num"><strong>9 500</strong></td>
+          <td class="num">500 000 сум</td>
+          <td class="num"><strong>4 750 млн</strong></td>
+          <td class="num" >4.6</td>
+          <td><div class="prod-sub" style="color:var(--ink)">Lily Cosmetics</div><span class="badge badge-slate">Действующий</span></td>
+        </tr>
+        
+        <tr>
+          <td class="num">3</td>
+          <td><div class="prod-name">Беспроводные наушники Pods Pro 2</div><div class="prod-sub">Электроника · Беспроводные наушники</div></td>
+          <td class="num"><strong>27 500</strong></td>
+          <td class="num">155 000 сум</td>
+          <td class="num"><strong>4 262 млн</strong></td>
+          <td class="num" style="color:var(--rose);font-weight:700">4.2</td>
+          <td><div class="prod-sub" style="color:var(--ink)">GooMarket</div><span class="badge badge-slate">Действующий</span></td>
+        </tr>
+        
+        <tr>
+          <td class="num">4</td>
+          <td><div class="prod-name">Наушники беспроводные Pods Pro, для iPhone и Android, сенсорные</div><div class="prod-sub">Электроника · Беспроводные наушники</div></td>
+          <td class="num"><strong>88 500</strong></td>
+          <td class="num">48 000 сум</td>
+          <td class="num"><strong>4 248 млн</strong></td>
+          <td class="num" style="color:var(--rose);font-weight:700">4.4</td>
+          <td><div class="prod-sub" style="color:var(--ink)">MALIKA WATCHES</div><span class="badge badge-emerald">Новый продавец</span></td>
+        </tr>
+        
+        <tr>
+          <td class="num">5</td>
+          <td><div class="prod-name">Эпимедиумная паста THEMRA Macun для мужчин, потенция, либидо, сексуальное желание, сила и выносливос</div><div class="prod-sub">Здоровье · Мужское здоровье</div></td>
+          <td class="num"><strong>11 500</strong></td>
+          <td class="num">320 000 сум</td>
+          <td class="num"><strong>3 680 млн</strong></td>
+          <td class="num" >4.7</td>
+          <td><div class="prod-sub" style="color:var(--ink)">ADL</div><span class="badge badge-slate">Действующий</span></td>
+        </tr>
+        
+        <tr>
+          <td class="num">6</td>
+          <td><div class="prod-name">Наушники беспроводные, сенсорные с bluetooth для iPhone и Android, YL01</div><div class="prod-sub">Электроника · Беспроводные наушники</div></td>
+          <td class="num"><strong>21 000</strong></td>
+          <td class="num">139 000 сум</td>
+          <td class="num"><strong>2 919 млн</strong></td>
+          <td class="num" >4.8</td>
+          <td><div class="prod-sub" style="color:var(--ink)">SHOPZONE</div><span class="badge badge-emerald">Новый продавец</span></td>
+        </tr>
+        
+        <tr>
+          <td class="num">7</td>
+          <td><div class="prod-name">Garnier Шампунь Fructis SOS Восстановление с маслом марулы и растительным кератином, 400мл</div><div class="prod-sub">Красота и уход · Шампуни</div></td>
+          <td class="num"><strong>58 000</strong></td>
+          <td class="num">49 990 сум</td>
+          <td class="num"><strong>2 899 млн</strong></td>
+          <td class="num" >4.9</td>
+          <td><div class="prod-sub" style="color:var(--ink)">Garnier</div><span class="badge badge-slate">Действующий</span></td>
+        </tr>
+        
+        <tr>
+          <td class="num">8</td>
+          <td><div class="prod-name">Гирлянда светодиодная, новогодняя "Капля росы", на батарейках</div><div class="prod-sub">Товары для дома · Электрогирлянды</div></td>
+          <td class="num"><strong>6 500</strong></td>
+          <td class="num">346 500 сум</td>
+          <td class="num"><strong>2 252 млн</strong></td>
+          <td class="num" >4.7</td>
+          <td><div class="prod-sub" style="color:var(--ink)">Qorqiz</div><span class="badge badge-slate">Действующий</span></td>
+        </tr>
+        
+        <tr>
+          <td class="num">9</td>
+          <td><div class="prod-name">Лазерный уровень, 4D, со штативом, 360 градус, 16 линия</div><div class="prod-sub">Строительство и ремонт · Лазерный уровень</div></td>
+          <td class="num"><strong>6 000</strong></td>
+          <td class="num">349 990 сум</td>
+          <td class="num"><strong>2 100 млн</strong></td>
+          <td class="num" >4.8</td>
+          <td><div class="prod-sub" style="color:var(--ink)">For_Home</div><span class="badge badge-slate">Действующий</span></td>
+        </tr>
+        
+        <tr>
+          <td class="num">10</td>
+          <td><div class="prod-name">Блеск для губ, увеличение объема, увлажняющий, c пептидами, Rhode Page Vine</div><div class="prod-sub">Красота и уход · Блески</div></td>
+          <td class="num"><strong>6 000</strong></td>
+          <td class="num">349 000 сум</td>
+          <td class="num"><strong>2 094 млн</strong></td>
+          <td class="num" >4.7</td>
+          <td><div class="prod-sub" style="color:var(--ink)">Aksiyali kosmetika</div><span class="badge badge-emerald">Новый продавец</span></td>
+        </tr>
+        
+        <tr>
+          <td class="num">11</td>
+          <td><div class="prod-name">Чехол на iPhone 7, 8, SE, XR, XS, 11, 12, 13, 14, 15, Pro, Maх, Mini, цветной, силиконовый</div><div class="prod-sub">Электроника · Чехлы</div></td>
+          <td class="num"><strong>53 500</strong></td>
+          <td class="num">35 000 сум</td>
+          <td class="num"><strong>1 872 млн</strong></td>
+          <td class="num" >4.9</td>
+          <td><div class="prod-sub" style="color:var(--ink)">KHAN PREMIER</div><span class="badge badge-slate">Действующий</span></td>
+        </tr>
+        
+        <tr>
+          <td class="num">12</td>
+          <td><div class="prod-name">Наушники беспроводные Pods Pro 2, для iPhone и Android, сенсорные</div><div class="prod-sub">Электроника · Беспроводные наушники</div></td>
+          <td class="num"><strong>15 500</strong></td>
+          <td class="num">118 000 сум</td>
+          <td class="num"><strong>1 829 млн</strong></td>
+          <td class="num" >4.6</td>
+          <td><div class="prod-sub" style="color:var(--ink)">ProLux</div><span class="badge badge-emerald">Новый продавец</span></td>
+        </tr>
+        
+        <tr>
+          <td class="num">13</td>
+          <td><div class="prod-name">Чехол на iPhone 7,8,SE,XR,XS,11,12,13,14,15,16,17,Pro,Max,Plus, айфон Mini,цветной,силикон</div><div class="prod-sub">Электроника · Чехлы</div></td>
+          <td class="num"><strong>68 000</strong></td>
+          <td class="num">25 000 сум</td>
+          <td class="num"><strong>1 700 млн</strong></td>
+          <td class="num" >4.8</td>
+          <td><div class="prod-sub" style="color:var(--ink)">PRO Green apple</div><span class="badge badge-slate">Действующий</span></td>
+        </tr>
+        
+        <tr>
+          <td class="num">14</td>
+          <td><div class="prod-name">Куртка, маломерит на 1 размер</div><div class="prod-sub">Одежда · Пуховики и зимние куртки</div></td>
+          <td class="num"><strong>5 500</strong></td>
+          <td class="num">299 000 сум</td>
+          <td class="num"><strong>1 644 млн</strong></td>
+          <td class="num" >4.6</td>
+          <td><div class="prod-sub" style="color:var(--ink)">ZipZap</div><span class="badge badge-slate">Действующий</span></td>
+        </tr>
+        
+        <tr>
+          <td class="num">15</td>
+          <td><div class="prod-name">Беспроводные наушники Pods 3, для iPhone и Android</div><div class="prod-sub">Электроника · Беспроводные наушники</div></td>
+          <td class="num"><strong>34 500</strong></td>
+          <td class="num">47 000 сум</td>
+          <td class="num"><strong>1 622 млн</strong></td>
+          <td class="num" style="color:var(--rose);font-weight:700">4.3</td>
+          <td><div class="prod-sub" style="color:var(--ink)">ProCon</div><span class="badge badge-emerald">Новый продавец</span></td>
+        </tr>
+        
+        <tr>
+          <td class="num">16</td>
+          <td><div class="prod-name">Парфюмерная вода Avon Incandessence, 50 мл</div><div class="prod-sub">Красота и уход · Парфюмерная вода</div></td>
+          <td class="num"><strong>14 500</strong></td>
+          <td class="num">110 490 сум</td>
+          <td class="num"><strong>1 602 млн</strong></td>
+          <td class="num" >4.8</td>
+          <td><div class="prod-sub" style="color:var(--ink)">Avon</div><span class="badge badge-slate">Действующий</span></td>
+        </tr>
+        
+        <tr>
+          <td class="num">17</td>
+          <td><div class="prod-name">Тканевая маска для лица, успокаивающая, увлажняющая с экстрактом коллагена и ниацинамида  </div><div class="prod-sub">Красота и уход · Маски тканевые</div></td>
+          <td class="num"><strong>29 000</strong></td>
+          <td class="num">50 000 сум</td>
+          <td class="num"><strong>1 450 млн</strong></td>
+          <td class="num" >4.9</td>
+          <td><div class="prod-sub" style="color:var(--ink)">CALIFORNIA_COSMETICS</div><span class="badge badge-emerald">Новый продавец</span></td>
+        </tr>
+        
+        <tr>
+          <td class="num">18</td>
+          <td><div class="prod-name">Креатин моногидрат Kevin Levrone Gold Creatine + B6, без вкуса, 300 г</div><div class="prod-sub">Здоровье · Креатины</div></td>
+          <td class="num"><strong>8 000</strong></td>
+          <td class="num">179 000 сум</td>
+          <td class="num"><strong>1 432 млн</strong></td>
+          <td class="num" >4.9</td>
+          <td><div class="prod-sub" style="color:var(--ink)">Fitstore</div><span class="badge badge-emerald">Новый продавец</span></td>
+        </tr>
+        
+        <tr>
+          <td class="num">19</td>
+          <td><div class="prod-name">Паровой утюг, с керамическим антипригарным покрытием, PH-233, 2600 Вт</div><div class="prod-sub">Бытовая техника · Утюги</div></td>
+          <td class="num"><strong>6 500</strong></td>
+          <td class="num">219 000 сум</td>
+          <td class="num"><strong>1 424 млн</strong></td>
+          <td class="num" >4.7</td>
+          <td><div class="prod-sub" style="color:var(--ink)">Arzonchi Seller</div><span class="badge badge-slate">Действующий</span></td>
+        </tr>
+        
+        <tr>
+          <td class="num">20</td>
+          <td><div class="prod-name">Беспроводные наушники М10 с Power bank 2000 мА/ч</div><div class="prod-sub">Электроника · Беспроводные наушники</div></td>
+          <td class="num"><strong>29 000</strong></td>
+          <td class="num">49 000 сум</td>
+          <td class="num"><strong>1 421 млн</strong></td>
+          <td class="num" style="color:var(--rose);font-weight:700">4.4</td>
+          <td><div class="prod-sub" style="color:var(--ink)">ProBazz</div><span class="badge badge-emerald">Новый продавец</span></td>
+        </tr>
+        
+        <tr>
+          <td class="num">21</td>
+          <td><div class="prod-name">Футбольный мяч 5 размера, в подарок насос для мяча, 2 иголки и рюкзак</div><div class="prod-sub">Спорт и отдых · Футбольные мячи</div></td>
+          <td class="num"><strong>8 500</strong></td>
+          <td class="num">154 000 сум</td>
+          <td class="num"><strong>1 309 млн</strong></td>
+          <td class="num" >4.8</td>
+          <td><div class="prod-sub" style="color:var(--ink)">Oh Wonder</div><span class="badge badge-emerald">Новый продавец</span></td>
+        </tr>
+        
+        <tr>
+          <td class="num">22</td>
+          <td><div class="prod-name">Напольная вешалка для одежды, металлическая, с полкой для обуви</div><div class="prod-sub">Мебель · Напольные вешалки</div></td>
+          <td class="num"><strong>5 500</strong></td>
+          <td class="num">225 000 сум</td>
+          <td class="num"><strong>1 238 млн</strong></td>
+          <td class="num" >4.7</td>
+          <td><div class="prod-sub" style="color:var(--ink)">JSS Market</div><span class="badge badge-slate">Действующий</span></td>
+        </tr>
+        
+        <tr>
+          <td class="num">23</td>
+          <td><div class="prod-name">Парфюмерная вода Imagination, унисекс, 50 мл</div><div class="prod-sub">Красота и уход · Парфюмерная вода</div></td>
+          <td class="num"><strong>7 500</strong></td>
+          <td class="num">164 710 сум</td>
+          <td class="num"><strong>1 235 млн</strong></td>
+          <td class="num" style="color:var(--rose);font-weight:700">4.4</td>
+          <td><div class="prod-sub" style="color:var(--ink)">NOUD PARFUM</div><span class="badge badge-emerald">Новый продавец</span></td>
+        </tr>
+        
+        <tr>
+          <td class="num">24</td>
+          <td><div class="prod-name">Мягкие бигуди для завивки волос, ободок-керлик</div><div class="prod-sub">Красота и уход · Бигуди</div></td>
+          <td class="num"><strong>9 500</strong></td>
+          <td class="num">129 000 сум</td>
+          <td class="num"><strong>1 226 млн</strong></td>
+          <td class="num" style="color:var(--rose);font-weight:700">4.5</td>
+          <td><div class="prod-sub" style="color:var(--ink)">REVANO</div><span class="badge badge-slate">Действующий</span></td>
+        </tr>
+        
+        <tr>
+          <td class="num">25</td>
+          <td><div class="prod-name">ТВ-приставка X96Q на Android, 2 ГБ ОЗУ / 16 ГБ памяти, Wi-Fi</div><div class="prod-sub">Электроника · Smart-TV приставки</div></td>
+          <td class="num"><strong>4 000</strong></td>
+          <td class="num">299 900 сум</td>
+          <td class="num"><strong>1 200 млн</strong></td>
+          <td class="num" >4.6</td>
+          <td><div class="prod-sub" style="color:var(--ink)">PS GAME</div><span class="badge badge-slate">Действующий</span></td>
+        </tr>
+        </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="proof-pane" id="pane-sellers">
+        <div class="table-wrap" style="max-height:540px">
+          <table>
+            <thead>
+              <tr>
+                <th class="num">#</th>
+                <th>Новый магазин (зашёл осенью)</th>
+                <th class="num">Заказов</th>
+                <th class="num">Выручка (оценка)</th>
+                <th class="num">SKU акт / всего</th>
+                <th class="num">Рейтинг</th>
+                <th>Главный товар-локомотив</th>
+              </tr>
+            </thead>
+            <tbody>
+        <tr>
+          <td class="num">1</td>
+          <td><div class="prod-name">Neoline Official Store</div><div class="prod-sub">Автотовары</div></td>
+          <td class="num"><strong>8 302</strong></td>
+          <td class="num"><strong>17 574 млн</strong></td>
+          <td class="num">10 / 10</td>
+          <td class="num">4.80</td>
+          <td><div class="prod-sub" style="color:var(--ink)">Радар-детектор Neoline X-COP 7700s Black, версия для Узбекис</div><div class="prod-sub">Топ-товар: 3 500 заказов</div></td>
+        </tr>
+        
+        <tr>
+          <td class="num">2</td>
+          <td><div class="prod-name">MALIKA WATCHES</div><div class="prod-sub">Электроника</div></td>
+          <td class="num"><strong>88 500</strong></td>
+          <td class="num"><strong>4 248 млн</strong></td>
+          <td class="num">1 / 1</td>
+          <td class="num">4.40</td>
+          <td><div class="prod-sub" style="color:var(--ink)">Наушники беспроводные Pods Pro, для iPhone и Android, сенсор</div><div class="prod-sub">Топ-товар: 88 500 заказов</div></td>
+        </tr>
+        
+        <tr>
+          <td class="num">3</td>
+          <td><div class="prod-name">THE ACT OFFICIAL UZ</div><div class="prod-sub">Красота и уход</div></td>
+          <td class="num"><strong>28 994</strong></td>
+          <td class="num"><strong>3 905 млн</strong></td>
+          <td class="num">68 / 68</td>
+          <td class="num">4.80</td>
+          <td><div class="prod-sub" style="color:var(--ink)">Скраб для тела The Act: кофейный, шоколад, кокос, соль,винны</div><div class="prod-sub">Топ-товар: 4 500 заказов</div></td>
+        </tr>
+        
+        <tr>
+          <td class="num">4</td>
+          <td><div class="prod-name">Home wear</div><div class="prod-sub">Товары для дома</div></td>
+          <td class="num"><strong>9 520</strong></td>
+          <td class="num"><strong>3 567 млн</strong></td>
+          <td class="num">5 / 5</td>
+          <td class="num">4.70</td>
+          <td><div class="prod-sub" style="color:var(--ink)">Пищевые пакеты на резинке, для посуды и еды</div><div class="prod-sub">Топ-товар: 5 000 заказов</div></td>
+        </tr>
+        
+        <tr>
+          <td class="num">5</td>
+          <td><div class="prod-name">SHOPZONE</div><div class="prod-sub">Электроника</div></td>
+          <td class="num"><strong>22 000</strong></td>
+          <td class="num"><strong>3 118 млн</strong></td>
+          <td class="num">2 / 2</td>
+          <td class="num">4.70</td>
+          <td><div class="prod-sub" style="color:var(--ink)">Наушники беспроводные, сенсорные с bluetooth для iPhone и An</div><div class="prod-sub">Топ-товар: 21 000 заказов</div></td>
+        </tr>
+        
+        <tr>
+          <td class="num">6</td>
+          <td><div class="prod-name">Aksiyali kosmetika</div><div class="prod-sub">Красота и уход</div></td>
+          <td class="num"><strong>7 200</strong></td>
+          <td class="num"><strong>2 796 млн</strong></td>
+          <td class="num">3 / 3</td>
+          <td class="num">4.60</td>
+          <td><div class="prod-sub" style="color:var(--ink)">Блеск для губ, увеличение объема, увлажняющий, c пептидами, </div><div class="prod-sub">Топ-товар: 6 000 заказов</div></td>
+        </tr>
+        
+        <tr>
+          <td class="num">7</td>
+          <td><div class="prod-name">LOOKA</div><div class="prod-sub">Одежда</div></td>
+          <td class="num"><strong>8 690</strong></td>
+          <td class="num"><strong>2 388 млн</strong></td>
+          <td class="num">13 / 13</td>
+          <td class="num">4.90</td>
+          <td><div class="prod-sub" style="color:var(--ink)">Детская зимняя куртка — для мальчиков и девочек, с капюшоном</div><div class="prod-sub">Топ-товар: 2 500 заказов</div></td>
+        </tr>
+        
+        <tr>
+          <td class="num">8</td>
+          <td><div class="prod-name">New Cases</div><div class="prod-sub">Электроника</div></td>
+          <td class="num"><strong>75 500</strong></td>
+          <td class="num"><strong>2 049 млн</strong></td>
+          <td class="num">3 / 3</td>
+          <td class="num">4.80</td>
+          <td><div class="prod-sub" style="color:var(--ink)">Чехол на iPhone 7, 8, SE, XR, XS, 11, 12, 13, 14, 15, 16, Pr</div><div class="prod-sub">Топ-товар: 40 000 заказов</div></td>
+        </tr>
+        
+        <tr>
+          <td class="num">9</td>
+          <td><div class="prod-name">Tefal официальный магазин</div><div class="prod-sub">Бытовая техника</div></td>
+          <td class="num"><strong>2 073</strong></td>
+          <td class="num"><strong>1 900 млн</strong></td>
+          <td class="num">186 / 209</td>
+          <td class="num">4.80</td>
+          <td><div class="prod-sub" style="color:var(--ink)">Паровой утюг Tefal Virtuo 30 FV2C60E0</div><div class="prod-sub">Топ-товар: 400 заказов</div></td>
+        </tr>
+        
+        <tr>
+          <td class="num">10</td>
+          <td><div class="prod-name">ProLux</div><div class="prod-sub">Электроника</div></td>
+          <td class="num"><strong>15 500</strong></td>
+          <td class="num"><strong>1 829 млн</strong></td>
+          <td class="num">1 / 1</td>
+          <td class="num">4.60</td>
+          <td><div class="prod-sub" style="color:var(--ink)">Наушники беспроводные Pods Pro 2, для iPhone и Android, сенс</div><div class="prod-sub">Топ-товар: 15 500 заказов</div></td>
+        </tr>
+        
+        <tr>
+          <td class="num">11</td>
+          <td><div class="prod-name">CALIFORNIA_COSMETICS</div><div class="prod-sub">Красота и уход</div></td>
+          <td class="num"><strong>29 409</strong></td>
+          <td class="num"><strong>1 649 млн</strong></td>
+          <td class="num">3 / 3</td>
+          <td class="num">4.70</td>
+          <td><div class="prod-sub" style="color:var(--ink)">Тканевая маска для лица, успокаивающая, увлажняющая с экстра</div><div class="prod-sub">Топ-товар: 29 000 заказов</div></td>
+        </tr>
+        
+        <tr>
+          <td class="num">12</td>
+          <td><div class="prod-name">Oh Wonder</div><div class="prod-sub">Спорт и отдых</div></td>
+          <td class="num"><strong>8 900</strong></td>
+          <td class="num"><strong>1 633 млн</strong></td>
+          <td class="num">3 / 3</td>
+          <td class="num">4.80</td>
+          <td><div class="prod-sub" style="color:var(--ink)">Футбольный мяч 5 размера, в подарок насос для мяча, 2 иголки</div><div class="prod-sub">Топ-товар: 8 500 заказов</div></td>
+        </tr>
+        
+        <tr>
+          <td class="num">13</td>
+          <td><div class="prod-name">ProCon</div><div class="prod-sub">Электроника</div></td>
+          <td class="num"><strong>34 500</strong></td>
+          <td class="num"><strong>1 622 млн</strong></td>
+          <td class="num">1 / 1</td>
+          <td class="num">4.40</td>
+          <td><div class="prod-sub" style="color:var(--ink)">Беспроводные наушники Pods 3, для iPhone и Android</div><div class="prod-sub">Топ-товар: 34 500 заказов</div></td>
+        </tr>
+        
+        <tr>
+          <td class="num">14</td>
+          <td><div class="prod-name">Siroj Azimov</div><div class="prod-sub">Одежда</div></td>
+          <td class="num"><strong>6 190</strong></td>
+          <td class="num"><strong>1 522 млн</strong></td>
+          <td class="num">63 / 71</td>
+          <td class="num">4.60</td>
+          <td><div class="prod-sub" style="color:var(--ink)">Зимние джинсы для девочек с тёплым начёсом внутри, широкие, </div><div class="prod-sub">Топ-товар: 900 заказов</div></td>
+        </tr>
+        
+        <tr>
+          <td class="num">15</td>
+          <td><div class="prod-name">ProBazz</div><div class="prod-sub">Электроника</div></td>
+          <td class="num"><strong>30 000</strong></td>
+          <td class="num"><strong>1 500 млн</strong></td>
+          <td class="num">2 / 2</td>
+          <td class="num">4.40</td>
+          <td><div class="prod-sub" style="color:var(--ink)">Беспроводные наушники М10 с Power bank 2000 мА/ч</div><div class="prod-sub">Топ-товар: 29 000 заказов</div></td>
+        </tr>
+        
+        <tr>
+          <td class="num">16</td>
+          <td><div class="prod-name">Fitstore</div><div class="prod-sub">Здоровье</div></td>
+          <td class="num"><strong>8 000</strong></td>
+          <td class="num"><strong>1 432 млн</strong></td>
+          <td class="num">1 / 1</td>
+          <td class="num">4.90</td>
+          <td><div class="prod-sub" style="color:var(--ink)">Креатин моногидрат Kevin Levrone Gold Creatine + B6, без вку</div><div class="prod-sub">Топ-товар: 8 000 заказов</div></td>
+        </tr>
+        
+        <tr>
+          <td class="num">17</td>
+          <td><div class="prod-name">Girland World</div><div class="prod-sub">Товары для дома</div></td>
+          <td class="num"><strong>29 000</strong></td>
+          <td class="num"><strong>1 351 млн</strong></td>
+          <td class="num">6 / 6</td>
+          <td class="num">4.90</td>
+          <td><div class="prod-sub" style="color:var(--ink)">LED гирлянда штора Роса 3x3/3x2 м — 8 режимов, пульт, 10 крю</div><div class="prod-sub">Топ-товар: 17 000 заказов</div></td>
+        </tr>
+        
+        <tr>
+          <td class="num">18</td>
+          <td><div class="prod-name">Intex-Bestway store</div><div class="prod-sub">Дача, сад и огород</div></td>
+          <td class="num"><strong>1 332</strong></td>
+          <td class="num"><strong>1 340 млн</strong></td>
+          <td class="num">16 / 20</td>
+          <td class="num">4.80</td>
+          <td><div class="prod-sub" style="color:var(--ink)">Тенты для прямоугольных и  круглых каркасных бассейнов</div><div class="prod-sub">Топ-товар: 500 заказов</div></td>
+        </tr>
+        
+        <tr>
+          <td class="num">19</td>
+          <td><div class="prod-name">SEVA_SHOPP</div><div class="prod-sub">Одежда</div></td>
+          <td class="num"><strong>4 078</strong></td>
+          <td class="num"><strong>1 316 млн</strong></td>
+          <td class="num">9 / 10</td>
+          <td class="num">4.60</td>
+          <td><div class="prod-sub" style="color:var(--ink)">Женский костюм-двойка с капюшоном</div><div class="prod-sub">Топ-товар: 3 000 заказов</div></td>
+        </tr>
+        
+        <tr>
+          <td class="num">20</td>
+          <td><div class="prod-name">AZALY Collection</div><div class="prod-sub">Одежда</div></td>
+          <td class="num"><strong>6 593</strong></td>
+          <td class="num"><strong>1 316 млн</strong></td>
+          <td class="num">398 / 514</td>
+          <td class="num">4.80</td>
+          <td><div class="prod-sub" style="color:var(--ink)">Женская водолазка, американка</div><div class="prod-sub">Топ-товар: 300 заказов</div></td>
+        </tr>
+        </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. STRATEGIC CONCLUSIONS -->
+  <section id="conclusions">
+    <div class="sec-head">
+      <h2>4. Главные стратегические выводы для MKR</h2>
+      <p>Пять конкретных выводов из данных всей площадки, по которым мы отобрали пул товаров WB ниже.</p>
+    </div>
+    <div class="conclusions-grid">
+      <div class="conc-card green">
+        <div class="conc-num">ВЫВОД 1 · ПОЧЕМУ СЕЙЧАС ЛУЧШЕЕ ВРЕМЯ</div>
+        <h3>Спрос на Uzum растёт в 5 раз быстрее числа продавцов</h3>
+        <p>+47% к заказам за 3 месяца при чистом приросте продавцов всего +8,5%. Новые карточки забирают 30–45% всего осеннего прироста. Заходить сейчас на Uzum — это как заходить на Wildberries в 2021 году.</p>
+      </div>
+      <div class="conc-card">
+        <div class="conc-num">ВЫВОД 2 · ПРАВИЛЬНЫЙ ЦЕНОВОЙ ПРИЦЕЛ</div>
+        <h3>Не возим ни дешёвку до 60 тыс. сум, ни люкс дороже 600 тыс.</h3>
+        <p>Ниже 70–80 тыс. сум прибыль съедают логистика FBO (5 500 сум) и демпинг. Выше 500–600 тыс. сум — меньше 2% заказов. <strong>Идеальное ядро на WB: 600–2 500 ₽</strong> (80–330 тыс. сум на Uzum), и до 4 500 ₽ только для техники, инструмента и авто.</p>
+      </div>
+      <div class="conc-card green">
+        <div class="conc-num">ВЫВОД 3 · ГДЕ ЛЕГЧЕ ВСЕГО ПОБЕДИТЬ</div>
+        <h3>Бьём в ниши, где текущие лидеры продают «брак» на 4.2–4.5</h3>
+        <p>В гаджетах, бьюти-приборах, уборке и автотоварах покупатели берут тысячи штук у карточек с рейтингом 4.3–4.5 просто от безысходности. Качественный OEM-товар MKR с рейтингом 4.8 в той же цене легко перехватит органику.</p>
+      </div>
+      <div class="conc-card amber">
+        <div class="conc-num">ВЫВОД 4 · ЭФФЕКТ МАШИНЫ ВРЕМЕНИ</div>
+        <h3>Ловим не только сегодняшние хиты WB, но и волну 6 мес. назад</h3>
+        <p>То, что гремело на WB в мае–июне (водные бластеры, автопылесосы, мойки, ручные отпариватели, автоколонки) и на WB уже перегрелось, на Uzum либо ещё не доехало, либо представлено 1–10 карточками. Весной-летом в Узбекистане это выстрелит первым.</p>
+      </div>
+      <div class="conc-card">
+        <div class="conc-num">ВЫВОД 5 · НА ЧТО ОБРАЩАТЬ ВНИМАНИЕ ПРИ ЗАВОЗЕ</div>
+        <h3>Держать сток и бить в 5 опорных направлений</h3>
+        <p>Приоритет — Электроника/гаджеты, Бьюти-техника, Практичный дом/уборка, Инструмент/авто (самый низкий демпинг и высокий чек) и детские/сезонные хиты. Цены на Uzum сползают вниз (в 43% ниш снижение &gt;5%), поэтому на Этапе 2 (1688) сразу закладываем запас маржи под прямую доставку Китай → Ташкент ($3/кг, налог 3%).</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. TOP-15 WB -> UZUM -->
   <section id="tops">
     <div class="sec-head">
-      <h2>2. ТОП-15 товаров: на что смотреть в первую очередь</h2>
-      <p>Автоматически отобранные твёрдые китайские OEM-хиты (без косметики, жидкостей и стекла) с лучшим сочетанием спроса на WB и свободного окна на Uzum. Отмечайте галочкой те, что берём в проработку на 1688.</p>
+      <h2>5. ТОП-15 товаров WB → Uzum: что проверять на 1688 в первую очередь</h2>
+      <p>Выделенный шортлист твёрдых китайских OEM-хитов с лучшим балансом спроса WB и свободного окна Uzum. Ставьте галочки на понравившихся товарах — внизу соберётся ваш список для Этапа 2.</p>
     </div>
     <div class="top-grid">
       
@@ -313,7 +1431,7 @@
           <div class="top-card-head">
             <div class="rank-pill">ТОП #1 · 90.0</div>
             <label class="pick-chk">
-              <input type="checkbox" class="shortlist-cb" data-nm="253937068" onchange="togglePick(253937068  this.checked)">
+              <input type="checkbox" class="shortlist-cb" data-nm="253937068" onchange="togglePick(253937068, this.checked)">
               <span>В шортлист 1688</span>
             </label>
           </div>
@@ -325,13 +1443,13 @@
           </div>
           <div class="metrics-grid">
             <div><span class="m-lbl">Цена WB</span><strong class="m-val">1 239 ₽</strong></div>
-            <div><span class="m-lbl">WB сейчас</span><strong class="m-val">6.5 млн ₽</strong></div>
-            <div><span class="m-lbl">WB 6м назад</span><strong class="m-val">15.6 млн ₽</strong></div>
+            <div><span class="m-lbl">WB сейчас</span><strong class="m-val">6.5 млн</strong></div>
+            <div><span class="m-lbl">WB 6м назад</span><strong class="m-val">15.6 млн</strong></div>
             <div><span class="m-lbl">Медиана Uzum</span><strong class="m-val">142 410 сум</strong></div>
           </div>
           <p class="why-text">Стабильный хит wb оба периода (не разовая вспышка); идеальный массовый чек для uzum.</p>
           <div class="top-card-foot">
-            <span class="uz-analog-hint">Аналог Uzum: Плойка для завивки  укладки волос VGR V-565  стайлер для кудрей и локонов  щипцы</span>
+            <span class="uz-analog-hint">Аналог Uzum: Плойка для завивки, укладки волос VGR V-565, стайлер для кудрей и локонов, щипцы</span>
             <a class="wb-btn" href="https://www.wildberries.ru/catalog/253937068/detail.aspx" target="_blank" rel="noopener">Открыть WB</a>
           </div>
         </article>
@@ -340,11 +1458,11 @@
           <div class="top-card-head">
             <div class="rank-pill">ТОП #2 · 86.7</div>
             <label class="pick-chk">
-              <input type="checkbox" class="shortlist-cb" data-nm="303395994" onchange="togglePick(303395994  this.checked)">
+              <input type="checkbox" class="shortlist-cb" data-nm="303395994" onchange="togglePick(303395994, this.checked)">
               <span>В шортлист 1688</span>
             </label>
           </div>
-          <div class="top-card-dir">Дом  кухня и быттехника · Швабры</div>
+          <div class="top-card-dir">Дом, кухня и быттехника · Швабры</div>
           <h3 class="top-card-title">Умная швабра с отжимом и ведром для пола телескопическая</h3>
           <div class="badge-row">
             <span class="badge badge-emerald">Нет / мало на Uzum (3 шт.)</span>
@@ -352,13 +1470,13 @@
           </div>
           <div class="metrics-grid">
             <div><span class="m-lbl">Цена WB</span><strong class="m-val">3 951 ₽</strong></div>
-            <div><span class="m-lbl">WB сейчас</span><strong class="m-val">6.5 млн ₽</strong></div>
-            <div><span class="m-lbl">WB 6м назад</span><strong class="m-val">17.1 млн ₽</strong></div>
+            <div><span class="m-lbl">WB сейчас</span><strong class="m-val">6.5 млн</strong></div>
+            <div><span class="m-lbl">WB 6м назад</span><strong class="m-val">17.1 млн</strong></div>
             <div><span class="m-lbl">Медиана Uzum</span><strong class="m-val">137 000 сум</strong></div>
           </div>
           <p class="why-text">На uzum всего 3 прямых аналогов — рынок свободен; стабильный хит wb оба периода (не разовая вспышка).</p>
           <div class="top-card-foot">
-            <span class="uz-analog-hint">Аналог Uzum: Умная швабра с отжимом и ведро для мытья пола и окон  2 насадки в наборе  6 л</span>
+            <span class="uz-analog-hint">Аналог Uzum: Умная швабра с отжимом и ведро для мытья пола и окон, 2 насадки в наборе, 6 л</span>
             <a class="wb-btn" href="https://www.wildberries.ru/catalog/303395994/detail.aspx" target="_blank" rel="noopener">Открыть WB</a>
           </div>
         </article>
@@ -367,20 +1485,20 @@
           <div class="top-card-head">
             <div class="rank-pill">ТОП #3 · 86.3</div>
             <label class="pick-chk">
-              <input type="checkbox" class="shortlist-cb" data-nm="152459225" onchange="togglePick(152459225  this.checked)">
+              <input type="checkbox" class="shortlist-cb" data-nm="152459225" onchange="togglePick(152459225, this.checked)">
               <span>В шортлист 1688</span>
             </label>
           </div>
           <div class="top-card-dir">Электроника и гаджеты · Колонки автомобильные</div>
-          <h3 class="top-card-title">Колонки в машину 16 5 см Молния АС-МЛ165</h3>
+          <h3 class="top-card-title">Колонки в машину 16,5 см Молния АС-МЛ165</h3>
           <div class="badge-row">
             <span class="badge badge-emerald">Нет / мало на Uzum (1 шт.)</span>
             <span class="badge badge-amber">Гремел 6 мес. назад</span>
           </div>
           <div class="metrics-grid">
             <div><span class="m-lbl">Цена WB</span><strong class="m-val">2 358 ₽</strong></div>
-            <div><span class="m-lbl">WB сейчас</span><strong class="m-val">0.4 млн ₽</strong></div>
-            <div><span class="m-lbl">WB 6м назад</span><strong class="m-val">5.0 млн ₽</strong></div>
+            <div><span class="m-lbl">WB сейчас</span><strong class="m-val">0.4 млн</strong></div>
+            <div><span class="m-lbl">WB 6м назад</span><strong class="m-val">5.0 млн</strong></div>
             <div><span class="m-lbl">Медиана Uzum</span><strong class="m-val">585 000 сум</strong></div>
           </div>
           <p class="why-text">На uzum всего 1 прямых аналогов — рынок свободен; волна спроса 6 мес. назад на wb — эффект машины времени.</p>
@@ -394,11 +1512,11 @@
           <div class="top-card-head">
             <div class="rank-pill">ТОП #4 · 85.5</div>
             <label class="pick-chk">
-              <input type="checkbox" class="shortlist-cb" data-nm="370361202" onchange="togglePick(370361202  this.checked)">
+              <input type="checkbox" class="shortlist-cb" data-nm="370361202" onchange="togglePick(370361202, this.checked)">
               <span>В шортлист 1688</span>
             </label>
           </div>
-          <div class="top-card-dir">Дом  кухня и быттехника · Упаковщики вакуумные</div>
+          <div class="top-card-dir">Дом, кухня и быттехника · Упаковщики вакуумные</div>
           <h3 class="top-card-title">Вакууматор для продуктов с пакетами и резаком</h3>
           <div class="badge-row">
             <span class="badge badge-emerald">Нет / мало на Uzum (6 шт.)</span>
@@ -406,13 +1524,13 @@
           </div>
           <div class="metrics-grid">
             <div><span class="m-lbl">Цена WB</span><strong class="m-val">2 577 ₽</strong></div>
-            <div><span class="m-lbl">WB сейчас</span><strong class="m-val">6.0 млн ₽</strong></div>
-            <div><span class="m-lbl">WB 6м назад</span><strong class="m-val">13.9 млн ₽</strong></div>
+            <div><span class="m-lbl">WB сейчас</span><strong class="m-val">6.0 млн</strong></div>
+            <div><span class="m-lbl">WB 6м назад</span><strong class="m-val">13.9 млн</strong></div>
             <div><span class="m-lbl">Медиана Uzum</span><strong class="m-val">188 100 сум</strong></div>
           </div>
           <p class="why-text">На uzum всего 6 прямых аналогов — рынок свободен; стабильный хит wb оба периода (не разовая вспышка).</p>
           <div class="top-card-foot">
-            <span class="uz-analog-hint">Аналог Uzum: Вакууматор  вакуумный упаковщик для продуктов  67 кПа  резак  30 пакетов</span>
+            <span class="uz-analog-hint">Аналог Uzum: Вакууматор, вакуумный упаковщик для продуктов, 67 кПа, резак, 30 пакетов</span>
             <a class="wb-btn" href="https://www.wildberries.ru/catalog/370361202/detail.aspx" target="_blank" rel="noopener">Открыть WB</a>
           </div>
         </article>
@@ -421,25 +1539,25 @@
           <div class="top-card-head">
             <div class="rank-pill">ТОП #5 · 85.3</div>
             <label class="pick-chk">
-              <input type="checkbox" class="shortlist-cb" data-nm="149852542" onchange="togglePick(149852542  this.checked)">
+              <input type="checkbox" class="shortlist-cb" data-nm="149852542" onchange="togglePick(149852542, this.checked)">
               <span>В шортлист 1688</span>
             </label>
           </div>
           <div class="top-card-dir">Бьюти-техника и уход · Аппараты для маникюра и педикюра</div>
           <h3 class="top-card-title">Аппарат для маникюра и педикюра</h3>
           <div class="badge-row">
-            <span class="badge badge-indigo">Растущая ниша Uzum (Н:65  ★4.50)</span>
+            <span class="badge badge-indigo">Растущая ниша Uzum · Н:65 · ★4.50</span>
             <span class="badge badge-slate">Стабильный хит (сейчас + 6 мес.)</span>
           </div>
           <div class="metrics-grid">
             <div><span class="m-lbl">Цена WB</span><strong class="m-val">1 585 ₽</strong></div>
-            <div><span class="m-lbl">WB сейчас</span><strong class="m-val">1.3 млн ₽</strong></div>
-            <div><span class="m-lbl">WB 6м назад</span><strong class="m-val">9.0 млн ₽</strong></div>
+            <div><span class="m-lbl">WB сейчас</span><strong class="m-val">1.3 млн</strong></div>
+            <div><span class="m-lbl">WB 6м назад</span><strong class="m-val">9.0 млн</strong></div>
             <div><span class="m-lbl">Медиана Uzum</span><strong class="m-val">269 990 сум</strong></div>
           </div>
           <p class="why-text">У топ-10 на uzum слабый рейтинг 4.50 — легко обойти качеством; стабильный хит wb оба периода (не разовая вспышка).</p>
           <div class="top-card-foot">
-            <span class="uz-analog-hint">Аналог Uzum: Аппарат для маникюра и педикюра  машинка фрезер для ногтей  триммер для кутикул </span>
+            <span class="uz-analog-hint">Аналог Uzum: Аппарат для маникюра и педикюра, машинка фрезер для ногтей, триммер для кутикул,</span>
             <a class="wb-btn" href="https://www.wildberries.ru/catalog/149852542/detail.aspx" target="_blank" rel="noopener">Открыть WB</a>
           </div>
         </article>
@@ -448,7 +1566,7 @@
           <div class="top-card-head">
             <div class="rank-pill">ТОП #6 · 85.2</div>
             <label class="pick-chk">
-              <input type="checkbox" class="shortlist-cb" data-nm="62001024" onchange="togglePick(62001024  this.checked)">
+              <input type="checkbox" class="shortlist-cb" data-nm="62001024" onchange="togglePick(62001024, this.checked)">
               <span>В шортлист 1688</span>
             </label>
           </div>
@@ -460,13 +1578,13 @@
           </div>
           <div class="metrics-grid">
             <div><span class="m-lbl">Цена WB</span><strong class="m-val">1 199 ₽</strong></div>
-            <div><span class="m-lbl">WB сейчас</span><strong class="m-val">6.6 млн ₽</strong></div>
-            <div><span class="m-lbl">WB 6м назад</span><strong class="m-val">3.9 млн ₽</strong></div>
+            <div><span class="m-lbl">WB сейчас</span><strong class="m-val">6.6 млн</strong></div>
+            <div><span class="m-lbl">WB 6м назад</span><strong class="m-val">3.9 млн</strong></div>
             <div><span class="m-lbl">Медиана Uzum</span><strong class="m-val">49 390 сум</strong></div>
           </div>
           <p class="why-text">На uzum всего 6 прямых аналогов — рынок свободен; стабильный хит wb оба периода (не разовая вспышка).</p>
           <div class="top-card-foot">
-            <span class="uz-analog-hint">Аналог Uzum: Солнцезащитная стеклянная пленка для окон  до 4 метров</span>
+            <span class="uz-analog-hint">Аналог Uzum: Солнцезащитная стеклянная пленка для окон, до 4 метров</span>
             <a class="wb-btn" href="https://www.wildberries.ru/catalog/62001024/detail.aspx" target="_blank" rel="noopener">Открыть WB</a>
           </div>
         </article>
@@ -475,7 +1593,7 @@
           <div class="top-card-head">
             <div class="rank-pill">ТОП #7 · 84.2</div>
             <label class="pick-chk">
-              <input type="checkbox" class="shortlist-cb" data-nm="202521597" onchange="togglePick(202521597  this.checked)">
+              <input type="checkbox" class="shortlist-cb" data-nm="202521597" onchange="togglePick(202521597, this.checked)">
               <span>В шортлист 1688</span>
             </label>
           </div>
@@ -487,13 +1605,13 @@
           </div>
           <div class="metrics-grid">
             <div><span class="m-lbl">Цена WB</span><strong class="m-val">3 568 ₽</strong></div>
-            <div><span class="m-lbl">WB сейчас</span><strong class="m-val">7.0 млн ₽</strong></div>
-            <div><span class="m-lbl">WB 6м назад</span><strong class="m-val">11.4 млн ₽</strong></div>
+            <div><span class="m-lbl">WB сейчас</span><strong class="m-val">7.0 млн</strong></div>
+            <div><span class="m-lbl">WB 6м назад</span><strong class="m-val">11.4 млн</strong></div>
             <div><span class="m-lbl">Медиана Uzum</span><strong class="m-val">475 200 сум</strong></div>
           </div>
           <p class="why-text">Стабильный хит wb оба периода (не разовая вспышка); высокомаржинальный чек техники/авто.</p>
           <div class="top-card-foot">
-            <span class="uz-analog-hint">Аналог Uzum: Камера видеонаблюдения для дома  уличная с WIFI</span>
+            <span class="uz-analog-hint">Аналог Uzum: Камера видеонаблюдения для дома, уличная с WIFI</span>
             <a class="wb-btn" href="https://www.wildberries.ru/catalog/202521597/detail.aspx" target="_blank" rel="noopener">Открыть WB</a>
           </div>
         </article>
@@ -502,11 +1620,11 @@
           <div class="top-card-head">
             <div class="rank-pill">ТОП #8 · 83.6</div>
             <label class="pick-chk">
-              <input type="checkbox" class="shortlist-cb" data-nm="498715547" onchange="togglePick(498715547  this.checked)">
+              <input type="checkbox" class="shortlist-cb" data-nm="498715547" onchange="togglePick(498715547, this.checked)">
               <span>В шортлист 1688</span>
             </label>
           </div>
-          <div class="top-card-dir">Спорт  отдых и дети · Игрушки интерактивные</div>
+          <div class="top-card-dir">Спорт, отдых и дети · Игрушки интерактивные</div>
           <h3 class="top-card-title">Развивающая игрушка интерактивный детский говорящий планшет</h3>
           <div class="badge-row">
             <span class="badge badge-emerald">Нет / мало на Uzum (11 шт.)</span>
@@ -514,13 +1632,13 @@
           </div>
           <div class="metrics-grid">
             <div><span class="m-lbl">Цена WB</span><strong class="m-val">880 ₽</strong></div>
-            <div><span class="m-lbl">WB сейчас</span><strong class="m-val">5.1 млн ₽</strong></div>
-            <div><span class="m-lbl">WB 6м назад</span><strong class="m-val">2.5 млн ₽</strong></div>
+            <div><span class="m-lbl">WB сейчас</span><strong class="m-val">5.1 млн</strong></div>
+            <div><span class="m-lbl">WB 6м назад</span><strong class="m-val">2.5 млн</strong></div>
             <div><span class="m-lbl">Медиана Uzum</span><strong class="m-val">59 000 сум</strong></div>
           </div>
           <p class="why-text">У топ-10 на uzum слабый рейтинг 4.29 — легко обойти качеством; стабильный хит wb оба периода (не разовая вспышка).</p>
           <div class="top-card-foot">
-            <span class="uz-analog-hint">Аналог Uzum: Карточки для обучения иностранных языков  говорящий планшет  224 и 510 слов</span>
+            <span class="uz-analog-hint">Аналог Uzum: Карточки для обучения иностранных языков, говорящий планшет, 224 и 510 слов</span>
             <a class="wb-btn" href="https://www.wildberries.ru/catalog/498715547/detail.aspx" target="_blank" rel="noopener">Открыть WB</a>
           </div>
         </article>
@@ -529,11 +1647,11 @@
           <div class="top-card-head">
             <div class="rank-pill">ТОП #9 · 83.4</div>
             <label class="pick-chk">
-              <input type="checkbox" class="shortlist-cb" data-nm="419724667" onchange="togglePick(419724667  this.checked)">
+              <input type="checkbox" class="shortlist-cb" data-nm="419724667" onchange="togglePick(419724667, this.checked)">
               <span>В шортлист 1688</span>
             </label>
           </div>
-          <div class="top-card-dir">Инструмент  стройка и авто · Автомобильные ароматизаторы</div>
+          <div class="top-card-dir">Инструмент, стройка и авто · Автомобильные ароматизаторы</div>
           <h3 class="top-card-title">Ароматизатор в машину золотой снитч на панель авто</h3>
           <div class="badge-row">
             <span class="badge badge-emerald">Нет / мало на Uzum (8 шт.)</span>
@@ -541,13 +1659,13 @@
           </div>
           <div class="metrics-grid">
             <div><span class="m-lbl">Цена WB</span><strong class="m-val">2 274 ₽</strong></div>
-            <div><span class="m-lbl">WB сейчас</span><strong class="m-val">0.5 млн ₽</strong></div>
-            <div><span class="m-lbl">WB 6м назад</span><strong class="m-val">5.0 млн ₽</strong></div>
+            <div><span class="m-lbl">WB сейчас</span><strong class="m-val">0.5 млн</strong></div>
+            <div><span class="m-lbl">WB 6м назад</span><strong class="m-val">5.0 млн</strong></div>
             <div><span class="m-lbl">Медиана Uzum</span><strong class="m-val">206 270 сум</strong></div>
           </div>
           <p class="why-text">На uzum всего 8 прямых аналогов — рынок свободен; стабильный хит wb оба периода (не разовая вспышка).</p>
           <div class="top-card-foot">
-            <span class="uz-analog-hint">Аналог Uzum: Снитч золотой спиннер  антистресс  спинер  сувенир  Гарри Поттер</span>
+            <span class="uz-analog-hint">Аналог Uzum: Снитч золотой спиннер, антистресс, спинер, сувенир, Гарри Поттер</span>
             <a class="wb-btn" href="https://www.wildberries.ru/catalog/419724667/detail.aspx" target="_blank" rel="noopener">Открыть WB</a>
           </div>
         </article>
@@ -556,7 +1674,7 @@
           <div class="top-card-head">
             <div class="rank-pill">ТОП #10 · 83.3</div>
             <label class="pick-chk">
-              <input type="checkbox" class="shortlist-cb" data-nm="317874626" onchange="togglePick(317874626  this.checked)">
+              <input type="checkbox" class="shortlist-cb" data-nm="317874626" onchange="togglePick(317874626, this.checked)">
               <span>В шортлист 1688</span>
             </label>
           </div>
@@ -568,13 +1686,13 @@
           </div>
           <div class="metrics-grid">
             <div><span class="m-lbl">Цена WB</span><strong class="m-val">955 ₽</strong></div>
-            <div><span class="m-lbl">WB сейчас</span><strong class="m-val">0.0 млн ₽</strong></div>
-            <div><span class="m-lbl">WB 6м назад</span><strong class="m-val">6.0 млн ₽</strong></div>
+            <div><span class="m-lbl">WB сейчас</span><strong class="m-val">0.0 млн</strong></div>
+            <div><span class="m-lbl">WB 6м назад</span><strong class="m-val">6.0 млн</strong></div>
             <div><span class="m-lbl">Медиана Uzum</span><strong class="m-val">73 000 сум</strong></div>
           </div>
           <p class="why-text">Волна спроса 6 мес. назад на wb — эффект машины времени; идеальный массовый чек для uzum.</p>
           <div class="top-card-foot">
-            <span class="uz-analog-hint">Аналог Uzum: Фонарь налобный  аккумуляторный  мощный  5 режимов работы</span>
+            <span class="uz-analog-hint">Аналог Uzum: Фонарь налобный, аккумуляторный, мощный, 5 режимов работы</span>
             <a class="wb-btn" href="https://www.wildberries.ru/catalog/317874626/detail.aspx" target="_blank" rel="noopener">Открыть WB</a>
           </div>
         </article>
@@ -583,11 +1701,11 @@
           <div class="top-card-head">
             <div class="rank-pill">ТОП #11 · 82.8</div>
             <label class="pick-chk">
-              <input type="checkbox" class="shortlist-cb" data-nm="593264999" onchange="togglePick(593264999  this.checked)">
+              <input type="checkbox" class="shortlist-cb" data-nm="593264999" onchange="togglePick(593264999, this.checked)">
               <span>В шортлист 1688</span>
             </label>
           </div>
-          <div class="top-card-dir">Спорт  отдых и дети · Конструкторы</div>
+          <div class="top-card-dir">Спорт, отдых и дети · Конструкторы</div>
           <h3 class="top-card-title">Магнитный конструктор minecraft 200 кубиков</h3>
           <div class="badge-row">
             <span class="badge badge-emerald">Нет / мало на Uzum (9 шт.)</span>
@@ -595,13 +1713,13 @@
           </div>
           <div class="metrics-grid">
             <div><span class="m-lbl">Цена WB</span><strong class="m-val">1 844 ₽</strong></div>
-            <div><span class="m-lbl">WB сейчас</span><strong class="m-val">0.8 млн ₽</strong></div>
-            <div><span class="m-lbl">WB 6м назад</span><strong class="m-val">4.5 млн ₽</strong></div>
+            <div><span class="m-lbl">WB сейчас</span><strong class="m-val">0.8 млн</strong></div>
+            <div><span class="m-lbl">WB 6м назад</span><strong class="m-val">4.5 млн</strong></div>
             <div><span class="m-lbl">Медиана Uzum</span><strong class="m-val">190 000 сум</strong></div>
           </div>
           <p class="why-text">На uzum всего 9 прямых аналогов — рынок свободен; стабильный хит wb оба периода (не разовая вспышка).</p>
           <div class="top-card-foot">
-            <span class="uz-analog-hint">Аналог Uzum: Магнитный конструктор DOM BRICKS в стиле Майнкрафт Minecraft  30 / 60 / 120 куби</span>
+            <span class="uz-analog-hint">Аналог Uzum: Магнитный конструктор DOM BRICKS в стиле Майнкрафт Minecraft, 30 / 60 / 120 куби</span>
             <a class="wb-btn" href="https://www.wildberries.ru/catalog/593264999/detail.aspx" target="_blank" rel="noopener">Открыть WB</a>
           </div>
         </article>
@@ -610,11 +1728,11 @@
           <div class="top-card-head">
             <div class="rank-pill">ТОП #12 · 82.5</div>
             <label class="pick-chk">
-              <input type="checkbox" class="shortlist-cb" data-nm="683885045" onchange="togglePick(683885045  this.checked)">
+              <input type="checkbox" class="shortlist-cb" data-nm="683885045" onchange="togglePick(683885045, this.checked)">
               <span>В шортлист 1688</span>
             </label>
           </div>
-          <div class="top-card-dir">Дом  кухня и быттехника · Пылесосы</div>
+          <div class="top-card-dir">Дом, кухня и быттехника · Пылесосы</div>
           <h3 class="top-card-title">Вертикальный пылесос проводной для дома</h3>
           <div class="badge-row">
             <span class="badge badge-emerald">Нет / мало на Uzum (24 шт.)</span>
@@ -622,13 +1740,13 @@
           </div>
           <div class="metrics-grid">
             <div><span class="m-lbl">Цена WB</span><strong class="m-val">4 254 ₽</strong></div>
-            <div><span class="m-lbl">WB сейчас</span><strong class="m-val">0.0 млн ₽</strong></div>
-            <div><span class="m-lbl">WB 6м назад</span><strong class="m-val">55.8 млн ₽</strong></div>
+            <div><span class="m-lbl">WB сейчас</span><strong class="m-val">0.0 млн</strong></div>
+            <div><span class="m-lbl">WB 6м назад</span><strong class="m-val">55.8 млн</strong></div>
             <div><span class="m-lbl">Медиана Uzum</span><strong class="m-val">740 055 сум</strong></div>
           </div>
           <p class="why-text">Волна спроса 6 мес. назад на wb — эффект машины времени.</p>
           <div class="top-card-foot">
-            <span class="uz-analog-hint">Аналог Uzum: Ручной вертикальный пылесос Ningbo  проводной  с НЕРА фильтром  универсальный  2</span>
+            <span class="uz-analog-hint">Аналог Uzum: Ручной вертикальный пылесос Ningbo, проводной, с НЕРА фильтром, универсальный, 2</span>
             <a class="wb-btn" href="https://www.wildberries.ru/catalog/683885045/detail.aspx" target="_blank" rel="noopener">Открыть WB</a>
           </div>
         </article>
@@ -637,11 +1755,11 @@
           <div class="top-card-head">
             <div class="rank-pill">ТОП #13 · 82.0</div>
             <label class="pick-chk">
-              <input type="checkbox" class="shortlist-cb" data-nm="695907983" onchange="togglePick(695907983  this.checked)">
+              <input type="checkbox" class="shortlist-cb" data-nm="695907983" onchange="togglePick(695907983, this.checked)">
               <span>В шортлист 1688</span>
             </label>
           </div>
-          <div class="top-card-dir">Дом  кухня и быттехника · Органайзеры для хранения</div>
+          <div class="top-card-dir">Дом, кухня и быттехника · Органайзеры для хранения</div>
           <h3 class="top-card-title">Коробки для хранения обуви и вещей прозрачные 3 шт</h3>
           <div class="badge-row">
             <span class="badge badge-emerald">Нет / мало на Uzum (8 шт.)</span>
@@ -649,13 +1767,13 @@
           </div>
           <div class="metrics-grid">
             <div><span class="m-lbl">Цена WB</span><strong class="m-val">1 435 ₽</strong></div>
-            <div><span class="m-lbl">WB сейчас</span><strong class="m-val">1.5 млн ₽</strong></div>
-            <div><span class="m-lbl">WB 6м назад</span><strong class="m-val">3.9 млн ₽</strong></div>
+            <div><span class="m-lbl">WB сейчас</span><strong class="m-val">1.5 млн</strong></div>
+            <div><span class="m-lbl">WB 6м назад</span><strong class="m-val">3.9 млн</strong></div>
             <div><span class="m-lbl">Медиана Uzum</span><strong class="m-val">59 495 сум</strong></div>
           </div>
           <p class="why-text">На uzum всего 8 прямых аналогов — рынок свободен; стабильный хит wb оба периода (не разовая вспышка).</p>
           <div class="top-card-foot">
-            <span class="uz-analog-hint">Аналог Uzum: Коробки для хранения обуви и вещей  прозрачные  10 шт</span>
+            <span class="uz-analog-hint">Аналог Uzum: Коробки для хранения обуви и вещей, прозрачные, 10 шт</span>
             <a class="wb-btn" href="https://www.wildberries.ru/catalog/695907983/detail.aspx" target="_blank" rel="noopener">Открыть WB</a>
           </div>
         </article>
@@ -664,11 +1782,11 @@
           <div class="top-card-head">
             <div class="rank-pill">ТОП #14 · 81.8</div>
             <label class="pick-chk">
-              <input type="checkbox" class="shortlist-cb" data-nm="1012724517" onchange="togglePick(1012724517  this.checked)">
+              <input type="checkbox" class="shortlist-cb" data-nm="1012724517" onchange="togglePick(1012724517, this.checked)">
               <span>В шортлист 1688</span>
             </label>
           </div>
-          <div class="top-card-dir">Спорт  отдых и дети · Игрушечное оружие</div>
+          <div class="top-card-dir">Спорт, отдых и дети · Игрушечное оружие</div>
           <h3 class="top-card-title">Водный бластер автоматический акула пистолет мощный</h3>
           <div class="badge-row">
             <span class="badge badge-emerald">Нет / мало на Uzum (1 шт.)</span>
@@ -676,13 +1794,13 @@
           </div>
           <div class="metrics-grid">
             <div><span class="m-lbl">Цена WB</span><strong class="m-val">1 662 ₽</strong></div>
-            <div><span class="m-lbl">WB сейчас</span><strong class="m-val">0.0 млн ₽</strong></div>
-            <div><span class="m-lbl">WB 6м назад</span><strong class="m-val">2.5 млн ₽</strong></div>
+            <div><span class="m-lbl">WB сейчас</span><strong class="m-val">0.0 млн</strong></div>
+            <div><span class="m-lbl">WB 6м назад</span><strong class="m-val">2.5 млн</strong></div>
             <div><span class="m-lbl">Медиана Uzum</span><strong class="m-val">199 800 сум</strong></div>
           </div>
           <p class="why-text">На uzum всего 1 прямых аналогов — рынок свободен; волна спроса 6 мес. назад на wb — эффект машины времени.</p>
           <div class="top-card-foot">
-            <span class="uz-analog-hint">Аналог Uzum: Водяной пистолет Акула  детский водный бластер  игрушка для игр с водой</span>
+            <span class="uz-analog-hint">Аналог Uzum: Водяной пистолет Акула, детский водный бластер, игрушка для игр с водой</span>
             <a class="wb-btn" href="https://www.wildberries.ru/catalog/1012724517/detail.aspx" target="_blank" rel="noopener">Открыть WB</a>
           </div>
         </article>
@@ -691,25 +1809,25 @@
           <div class="top-card-head">
             <div class="rank-pill">ТОП #15 · 81.5</div>
             <label class="pick-chk">
-              <input type="checkbox" class="shortlist-cb" data-nm="799096527" onchange="togglePick(799096527  this.checked)">
+              <input type="checkbox" class="shortlist-cb" data-nm="799096527" onchange="togglePick(799096527, this.checked)">
               <span>В шортлист 1688</span>
             </label>
           </div>
-          <div class="top-card-dir">Дом  кухня и быттехника · Обогреватели</div>
-          <h3 class="top-card-title">Мини обогреватель в розетку 500Вт — портативный  экономичный</h3>
+          <div class="top-card-dir">Дом, кухня и быттехника · Обогреватели</div>
+          <h3 class="top-card-title">Мини обогреватель в розетку 500Вт — портативный, экономичный</h3>
           <div class="badge-row">
-            <span class="badge badge-indigo">Растущая ниша Uzum (Н:69  ★4.49)</span>
+            <span class="badge badge-indigo">Растущая ниша Uzum · Н:69 · ★4.49</span>
             <span class="badge badge-slate">Гремит сейчас</span>
           </div>
           <div class="metrics-grid">
             <div><span class="m-lbl">Цена WB</span><strong class="m-val">898 ₽</strong></div>
-            <div><span class="m-lbl">WB сейчас</span><strong class="m-val">7.7 млн ₽</strong></div>
-            <div><span class="m-lbl">WB 6м назад</span><strong class="m-val">0.0 млн ₽</strong></div>
+            <div><span class="m-lbl">WB сейчас</span><strong class="m-val">7.7 млн</strong></div>
+            <div><span class="m-lbl">WB 6м назад</span><strong class="m-val">0.0 млн</strong></div>
             <div><span class="m-lbl">Медиана Uzum</span><strong class="m-val">306 025 сум</strong></div>
           </div>
           <p class="why-text">На uzum всего 10 прямых аналогов — рынок свободен; идеальный массовый чек для uzum.</p>
           <div class="top-card-foot">
-            <span class="uz-analog-hint">Аналог Uzum: Стерео усилитель звука SONY XM-N1004  1000ВТ  4-х канальный / XM-N502 500ВТ 2-х </span>
+            <span class="uz-analog-hint">Аналог Uzum: Стерео усилитель звука SONY XM-N1004, 1000ВТ, 4-х канальный / XM-N502 500ВТ 2-х </span>
             <a class="wb-btn" href="https://www.wildberries.ru/catalog/799096527/detail.aspx" target="_blank" rel="noopener">Открыть WB</a>
           </div>
         </article>
@@ -717,10 +1835,11 @@
     </div>
   </section>
 
+  <!-- 6. ALL 155 PRODUCTS -->
   <section id="all-products">
     <div class="sec-head">
-      <h2>3. Весь отчёт полностью: все 155 товаров-кандидатов WB → Uzum</h2>
-      <p>Полный список без сокращений. ТОП-товары подсвечены сиреневым и отмечены значком «ТОП». Пользуйтесь фильтрами ниже и ставьте галочки в шортлист.</p>
+      <h2>6. Полный пул: все 155 товаров-кандидатов WB → Uzum</h2>
+      <p>Весь отчёт без сокращений. ТОП-товары подсвечены сиреневым и помечены значком «ТОП». Фильтруйте по статусу, направлению, волне 6 мес. назад и собирайте свой шортлист.</p>
     </div>
     <div class="panel">
       <div class="toolbar">
@@ -769,10 +1888,11 @@
     </div>
   </section>
 
+  <!-- 7. ALL 350 NICHES -->
   <section id="niches">
     <div class="sec-head">
-      <h2>4. Полная матрица ниш: WB против Uzum (топ-350 профильных ниш)</h2>
-      <p>Если захотите копнуть глубже в любую категорию — здесь вся карта сопоставленных ниш с 3-месячной динамикой Uzum и оборотами WB. ТОП-ниши выделены.</p>
+      <h2>7. Полная матрица 350 сопоставленных ниш: WB против Uzum</h2>
+      <p>Вся карта профильных категорий обоих маркетплейсов. ТОП-ниши выделены значком и подсветкой.</p>
     </div>
     <div class="panel">
       <div class="toolbar">
@@ -810,25 +1930,26 @@
     </div>
   </section>
 
+  <!-- 8. NEXT STEP -->
   <section id="next-step">
     <div class="plan-box">
-      <h2 style="margin:0 0 6px;font-size:21px;">5. Что делаем дальше (Этап 2: 1688 → Ташкент)</h2>
-      <p style="margin:0;color:var(--muted);font-size:14.5px;">Отчёт интерактивный — можно прямо здесь собрать ваш рабочий шортлист за 3 минуты:</p>
+      <h2 style="margin:0 0 6px;font-size:22px;">8. Что делаем дальше (Этап 2: 1688 → Ташкент)</h2>
+      <p style="margin:0;color:var(--muted);font-size:14.5px;">Отметьте понравившиеся товары прямо в этом отчёте и переходим к закупке и юнит-экономике:</p>
       <div class="plan-steps">
         <div class="pstep">
           <div class="pstep-num">Шаг 1</div>
-          <h4>Отметьте галочками 10–20 товаров</h4>
-          <p>В разделе «ТОП-15» или в полной таблице 155 товаров отметьте позиции, которые готовы рассмотреть к завозу.</p>
+          <h4>Выберите 10–20 товаров</h4>
+          <p>Поставьте галочки в блоке «ТОП-15» или в полном списке из 155 позиций.</p>
         </div>
         <div class="pstep">
           <div class="pstep-num">Шаг 2</div>
           <h4>Скопируйте шортлист в 1 клик</h4>
-          <p>Внизу экрана появится чёрная панель — нажмите «Скопировать шортлист» и отправьте список мне в чат.</p>
+          <p>Внизу экрана появится панель — нажмите «Скопировать шортлист» и отправьте список мне в чат.</p>
         </div>
         <div class="pstep">
           <div class="pstep-num">Шаг 3</div>
-          <h4>Пробиваем 1688 и юнит-экономику</h4>
-          <p>По каждому выбранному товару ищем заводы на 1688 и считаем чистый ROI под прямую доставку Китай → Ташкент ($3/кг, налог 3%, комиссия и FBO Uzum).</p>
+          <h4>Пробиваем 1688 и считаем ROI</h4>
+          <p>Ищем фабрики на 1688 и считаем чистую маржу под прямую доставку Китай → Ташкент ($3/кг, налог 3%, комиссия и FBO Uzum).</p>
         </div>
       </div>
     </div>
@@ -878,6 +1999,16 @@ function copyShortlist() {
   });
 }
 
+// Autumn proof tabs
+document.querySelectorAll("#proofTabs .tab-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll("#proofTabs .tab-btn").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    document.querySelectorAll(".proof-pane").forEach(p => p.classList.remove("active"));
+    document.getElementById("pane-" + btn.dataset.ptab).classList.add("active");
+  });
+});
+
 let activeTab = "all";
 function renderProducts() {
   const dir = document.getElementById("dirFilter").value;
@@ -903,7 +2034,7 @@ function renderProducts() {
     const topTag = p.is_top ? '<span class="badge badge-top" style="margin-right:6px">ТОП</span>' : '';
     const uzSt = p.bucket === "НЕТ_НА_UZUM"
       ? `<span class="badge badge-emerald">Нет / мало на Uzum</span>`
-      : `<span class="badge badge-indigo">Растущая / Н:${Math.round(p.uz_niche_und)} · ★${p.uz_niche_rat.toFixed(2)}</span>`;
+      : `<span class="badge badge-indigo">Растущая · Н:${Math.round(p.uz_niche_und)} · ★${p.uz_niche_rat.toFixed(2)}</span>`;
     const waveBadge = p.wave === "Гремел 6 мес. назад"
       ? `<span class="badge badge-amber">6 мес. назад</span>`
       : (p.wave.includes("Стабильный") ? `<span class="badge badge-slate">Стабильный</span>` : `<span class="badge badge-indigo">Сейчас</span>`);
